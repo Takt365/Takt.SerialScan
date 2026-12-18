@@ -1,10 +1,10 @@
-// ========================================
-// 项目名称：节拍·Takt.EcnTxt
+﻿// ========================================
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Infrastructure
 // 文件名称：TaktOperLogService.cs
 // 创建时间：2026-12-14
 // 创建人：Takt365(Cursor AI)
-// 功能描述：Serilog 输出，并落库 Takt_EcnTxt_OperLog。
+// 功能描述：Serilog 输出，并落库 Takt_SerialScan_OperLog。
 //
 // 版权信息：Copyright (c) 2026 Takt  All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
@@ -41,7 +41,7 @@ public sealed class TaktOperLogService : ITaktOperLogService
     }
 
     /// <summary>
-    /// 写入操作日志：先输出 Serilog；连接串非空时再落库 Takt_EcnTxt_OperLog。
+    /// 写入操作日志：先输出 Serilog；连接串非空时再落库 Takt_SerialScan_OperLog。
     /// </summary>
     /// <param name="operType">操作类型。</param>
     /// <param name="operMethod">操作方法名。</param>
@@ -132,13 +132,12 @@ public sealed class TaktOperLogService : ITaktOperLogService
         {
             using var db = new TaktDbContext(connectionString);
             db.InitDb(initDb);
-            // 仅补操作日志表；禁止对 PP_Sap* 同步实体 InitTables。
             db.Client.CodeFirst.InitTables(typeof(TaktOperLog));
             db.Client.Insertable(entity).ExecuteCommand();
         }
         catch (Exception ex)
         {
-            Log.Error(ex, "写入 Takt_EcnTxt_OperLog 失败");
+            Log.Error(ex, "写入 Takt_SerialScan_OperLog 失败");
         }
     }
 }

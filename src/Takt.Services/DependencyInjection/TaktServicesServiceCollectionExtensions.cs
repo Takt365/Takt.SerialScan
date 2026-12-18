@@ -1,5 +1,5 @@
-// ========================================
-// 项目名称：节拍·Takt.EcnTxt
+﻿// ========================================
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Services.DependencyInjection
 // 文件名称：TaktServicesServiceCollectionExtensions.cs
 // 创建时间：2026-12-15
@@ -21,18 +21,12 @@ namespace Takt.Services.DependencyInjection;
 public static class TaktServicesServiceCollectionExtensions
 {
     /// <summary>
-    /// 注册本机信息、操作日志、TXT 解析、导入、同步与预览/排除 Excel 导出等业务单例。
+    /// 注册本机信息与操作日志等业务单例。
     /// </summary>
-    /// <param name="services">服务集合。</param>
-    /// <returns>同一 <paramref name="services"/>，便于链式调用。</returns>
     public static IServiceCollection AddTaktServices(this IServiceCollection services)
     {
         services.AddSingleton<ITaktHostInfoService, TaktHostInfoService>();
         services.AddSingleton<ITaktOperLogService, TaktOperLogService>();
-        services.AddSingleton<ITaktEcnFileService, TaktEcnFileService>();
-        services.AddSingleton<ITaktEcnImportService, TaktEcnImportService>();
-        services.AddSingleton<ITaktEcnSapSyncService, TaktEcnSapSyncService>();
-        services.AddSingleton<ITaktEcnExclusionExcelService, TaktEcnExclusionExcelService>();
         return services;
     }
 }

@@ -1,5 +1,5 @@
-// ========================================
-// 项目名称：节拍·Takt.EcnTxt
+﻿// ========================================
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Infrastructure
 // 文件名称：TaktSerilogBootstrap.cs
 // 创建时间：2026-12-14
@@ -37,7 +37,7 @@ public static class TaktSerilogBootstrap
             .WriteTo.Console(
                 outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff} {Level:u3}] {Message:lj}{NewLine}{Exception}")
             .WriteTo.File(
-                path: Path.Combine(logsDir, "takt-ecntxt-.log"),
+                path: Path.Combine(logsDir, "takt-serialscan-.log"),
                 rollingInterval: RollingInterval.Day,
                 retainedFileCountLimit: 30,
                 shared: true,

@@ -1,5 +1,5 @@
-// ========================================
-// 项目名称：节拍·Takt.EcnTxt
+﻿// ========================================
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Infrastructure.DependencyInjection
 // 文件名称：TaktInfrastructureServiceCollectionExtensions.cs
 // 创建时间：2026-12-15
@@ -11,7 +11,6 @@
 // ========================================
 
 using Microsoft.Extensions.DependencyInjection;
-using Takt.Infrastructure.Repositories;
 
 namespace Takt.Infrastructure.DependencyInjection;
 
@@ -21,13 +20,7 @@ namespace Takt.Infrastructure.DependencyInjection;
 public static class TaktInfrastructureServiceCollectionExtensions
 {
     /// <summary>
-    /// 注册仓储等基础设施单例。
+    /// 注册基础设施单例（当前无额外仓储）。
     /// </summary>
-    /// <param name="services">服务集合。</param>
-    /// <returns>同一 <paramref name="services"/>，便于链式调用。</returns>
-    public static IServiceCollection AddTaktInfrastructure(this IServiceCollection services)
-    {
-        services.AddSingleton<TaktEcnRepository>();
-        return services;
-    }
+    public static IServiceCollection AddTaktInfrastructure(this IServiceCollection services) => services;
 }

@@ -1,5 +1,5 @@
 // ========================================
-// 项目名称：节拍·Takt.EcnTxt
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Wpf.Views
 // 文件名称：TaktHostInfoWindow.xaml.cs
 // 创建时间：2026-12-15
@@ -34,9 +34,10 @@ public sealed partial class TaktHostInfoWindow : Window
     {
         ViewModel = viewModel;
         InitializeComponent();
+        TaktThemeHelper.Register(this);
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
-        AppWindow.SetIcon("Assets/takt-logo.ico");
+        AppWindow.SetIcon("Assets/takt-scan.ico");
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {

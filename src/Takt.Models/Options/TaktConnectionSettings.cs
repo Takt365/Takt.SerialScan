@@ -1,5 +1,5 @@
-// ========================================
-// 项目名称：节拍·Takt.EcnTxt
+﻿// ========================================
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Models.Options
 // 文件名称：TaktConnectionSettings.cs
 // 创建时间：2026-12-14
@@ -27,7 +27,7 @@ public sealed class TaktConnectionSettings
     /// <summary>
     /// 数据库名。
     /// </summary>
-    public string Database { get; set; } = "Takt_EcnTxt";
+    public string Database { get; set; } = "Takt_SerialScan";
 
     /// <summary>
     /// 登录用户。

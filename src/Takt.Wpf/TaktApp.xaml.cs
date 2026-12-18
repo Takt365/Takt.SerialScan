@@ -1,5 +1,5 @@
 // ========================================
-// 项目名称：节拍·Takt.EcnTxt
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Wpf
 // 文件名称：TaktApp.xaml.cs
 // 创建时间：2026-12-15
@@ -48,6 +48,8 @@ public partial class TaktApp : Application
     /// </summary>
     public TaktApp()
     {
+        TaktThemeHelper.Initialize();
+        TaktThemeHelper.ApplyApplicationThemeBeforeInit();
         InitializeComponent();
         UnhandledException += OnUnhandledException;
     }
@@ -62,7 +64,7 @@ public partial class TaktApp : Application
         {
             TaktMemoryGuard.ReleasePressure();
             var status = TaktMemoryGuard.IsStackExhausted(e.Exception) ? "堆栈耗尽" : "内存不足";
-            _services?.GetService<ITaktAppStatusService>()?.Set(status);
+            _services?.GetService<ITaktAppStatusService>()?.Set(status, e.Exception.Message);
             Serilog.Log.Error(e.Exception, "未捕获资源耗尽：{Status}", status);
         }
         catch (Exception ex)
@@ -76,6 +78,9 @@ public partial class TaktApp : Application
     /// </summary>
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        TaktDocsScreenshotMode.Initialize();
+        TaktThemeHelper.Initialize();
+
         Configuration = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
@@ -86,31 +91,9 @@ public partial class TaktApp : Application
         var dbOptions = new TaktDbOptions();
         Configuration.GetSection(TaktDbOptions.SectionName).Bind(dbOptions);
 
-        var importOptions = new TaktImportOptions();
-        Configuration.GetSection(TaktImportOptions.SectionName).Bind(importOptions);
-        if (importOptions.MaxFileBytes <= 0)
-            importOptions.MaxFileBytes = 512L * 1024 * 1024;
-        if (importOptions.MaxTotalFileBytes <= 0)
-            importOptions.MaxTotalFileBytes = 768L * 1024 * 1024;
-        if (importOptions.MaxHeaderRows < 1)
-            importOptions.MaxHeaderRows = 100;
-        if (importOptions.MaxLineRows < 1)
-            importOptions.MaxLineRows = 1_000_000;
-        if (importOptions.MaxOperLogDetailItems < 1)
-            importOptions.MaxOperLogDetailItems = 200;
-        if (importOptions.LineWriteBatchSize < 100)
-            importOptions.LineWriteBatchSize = 5_000;
-        if (importOptions.LineDetailLogMaxRows < 0)
-            importOptions.LineDetailLogMaxRows = 100;
-        if (importOptions.MaxUiPreviewLines < 1)
-            importOptions.MaxUiPreviewLines = 2_000;
-        if (importOptions.MaxQueryTake < 1)
-            importOptions.MaxQueryTake = 500;
-
         var services = new ServiceCollection();
         services.AddSingleton(Configuration);
         services.AddSingleton(dbOptions);
-        services.AddSingleton(importOptions);
         services.AddTaktInfrastructure();
         services.AddTaktServices();
         services.AddTaktWpf();
@@ -136,10 +119,19 @@ public partial class TaktApp : Application
         }
 
         _mainWindow = _services.GetRequiredService<TaktMainWindow>();
+        _mainWindow.Closed += OnMainWindowClosed;
         _mainWindow.Activate();
 
         TaktWindowCloseHelper.TryClose(_loginWindow);
         _loginWindow = null;
+    }
+
+    private void OnMainWindowClosed(object sender, WindowEventArgs args)
+    {
+        if (_mainWindow is not null)
+            _mainWindow.Closed -= OnMainWindowClosed;
+        _mainWindow = null;
+        ExitApp();
     }
 
     private void ExitApp()

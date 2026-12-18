@@ -1,5 +1,5 @@
-// ========================================
-// 项目名称：节拍·Takt.EcnTxt
+﻿// ========================================
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Wpf.ViewModels
 // 文件名称：TaktDbConnectionViewModel.cs
 // 创建时间：2026-12-15
@@ -119,7 +119,7 @@ public partial class TaktDbConnectionViewModel : ObservableObject
         try
         {
             IsBusy = true;
-            _appStatus.Set($"正在连接：{Server} / {Database}...");
+            _appStatus.Set("正在连接", $"正在连接：{Server} / {Database}");
 
             using var db = new TaktDbContext(_connectionString);
             if (!db.TestConnection())
@@ -143,7 +143,7 @@ public partial class TaktDbConnectionViewModel : ObservableObject
                 (int)sw.ElapsedMilliseconds,
                 _connectionString,
                 InitDb);
-            _appStatus.Set("连接成功");
+            _appStatus.Set("连接成功", body);
             await _dialogs.ShowInfoAsync("连接结果", body);
         }
         catch (Exception ex)
@@ -153,14 +153,14 @@ public partial class TaktDbConnectionViewModel : ObservableObject
                 "connect",
                 nameof(TestConnectionAsync),
                 MaskedConnectionString(),
-                TaktEcnOperLogPayload.BuildFailure(ex),
-                TaktEcnOperLogPayload.FormatErrorMsg(ex),
+                TaktOperLogPayload.BuildFailure(ex),
+                TaktOperLogPayload.FormatErrorMsg(ex),
                 false,
                 (int)sw.ElapsedMilliseconds,
                 _connectionString,
                 InitDb,
                 ex);
-            _appStatus.Set($"连接失败：{ex.Message}");
+            _appStatus.Set("连接失败", "连接失败：" + ex.Message);
             await _dialogs.ShowErrorAsync("连接失败", ex.Message);
         }
         finally

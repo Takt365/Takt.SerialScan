@@ -1,5 +1,5 @@
 // ========================================
-// 项目名称：节拍·Takt.EcnTxt
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Wpf.Views
 // 文件名称：TaktLoginWindow.xaml.cs
 // 创建时间：2026-12-15
@@ -12,6 +12,7 @@
 
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Takt.Wpf.Helpers;
 using Takt.Wpf.Services;
 using Takt.Wpf.ViewModels;
@@ -24,6 +25,7 @@ namespace Takt.Wpf.Views;
 public sealed partial class TaktLoginWindow : Window
 {
     private bool _completed;
+    private bool _themeSwitchSyncing;
     private TaktHostInfoWindow? _hostInfo;
 
     /// <summary>
@@ -58,13 +60,18 @@ public sealed partial class TaktLoginWindow : Window
     {
         ViewModel = viewModel;
         InitializeComponent();
+        TaktThemeHelper.Register(this);
+        if (Content is FrameworkElement root)
+            root.Loaded += (_, _) => TaktThemeHelper.Reapply(this);
 
         Title = $"登录 — {TaktBrand.ProductName}";
         AppTitleBar.Title = Title;
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
-        AppWindow.SetIcon("Assets/takt-logo.ico");
+        SyncThemeSwitch();
+        TaktThemeHelper.ThemeChanged += OnThemeChanged;
+        AppWindow.SetIcon("Assets/takt-scan.ico");
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
@@ -83,12 +90,18 @@ public sealed partial class TaktLoginWindow : Window
         };
         ViewModel.ShowHostInfoRequested += () =>
         {
-            _hostInfo ??= new TaktHostInfoWindow(ViewModel);
-            _hostInfo.Activate();
+            if (_hostInfo is null)
+            {
+                _hostInfo = new TaktHostInfoWindow(ViewModel);
+                _hostInfo.Closed += (_, _) => _hostInfo = null;
+            }
+
+            TaktWindowPlacementHelper.ShowAboveOwner(_hostInfo, this);
         };
 
         Closed += (_, _) =>
         {
+            TaktThemeHelper.ThemeChanged -= OnThemeChanged;
             TaktWindowCloseHelper.TryClose(_hostInfo);
             _hostInfo = null;
             ViewModel.EnsureFailureLoggedOnAbort();
@@ -97,4 +110,23 @@ public sealed partial class TaktLoginWindow : Window
         };
     }
 
+    private void OnThemeChanged(ElementTheme _) => SyncThemeSwitch();
+
+    private void SyncThemeSwitch()
+    {
+        _themeSwitchSyncing = true;
+        ThemeSwitch.IsOn = TaktThemeHelper.Current == ElementTheme.Dark;
+        ThemeSwitch.OnContent = null;
+        ThemeSwitch.OffContent = null;
+        _themeSwitchSyncing = false;
+        ToolTipService.SetToolTip(ThemeSwitch, ThemeSwitch.IsOn ? "当前：暗黑" : "当前：明亮");
+    }
+
+    private void OnThemeSwitchToggled(object sender, RoutedEventArgs e)
+    {
+        if (_themeSwitchSyncing)
+            return;
+        TaktThemeHelper.SetTheme(ThemeSwitch.IsOn ? ElementTheme.Dark : ElementTheme.Light);
+        TaktThemeHelper.Reapply(this);
+    }
 }

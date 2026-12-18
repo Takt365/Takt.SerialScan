@@ -1,10 +1,10 @@
-// ========================================
-// 项目名称：节拍·Takt.EcnTxt
+﻿// ========================================
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Infrastructure
 // 文件名称：ITaktOperLogService.cs
 // 创建时间：2026-12-14
 // 创建人：Takt365(Cursor AI)
-// 功能描述：操作日志写入接口（Serilog + Takt_EcnTxt_OperLog）。
+// 功能描述：操作日志写入接口（Serilog + Takt_SerialScan_OperLog）。
 //
 // 版权信息：Copyright (c) 2026 Takt  All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。

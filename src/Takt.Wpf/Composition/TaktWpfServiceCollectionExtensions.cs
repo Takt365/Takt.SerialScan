@@ -1,5 +1,5 @@
-// ========================================
-// 项目名称：节拍·Takt.EcnTxt
+﻿// ========================================
+// 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Wpf.Composition
 // 文件名称：TaktWpfServiceCollectionExtensions.cs
 // 创建时间：2026-12-15
@@ -23,19 +23,16 @@ namespace Takt.Wpf.Composition;
 public static class TaktWpfServiceCollectionExtensions
 {
     /// <summary>
-    /// 注册状态栏、对话框、只读数据库会话与各页 ViewModel、窗口。
+    /// 注册状态栏、对话框、数据库会话与各页 ViewModel、窗口。
     /// </summary>
-    /// <param name="services">服务集合。</param>
-    /// <returns>同一 <paramref name="services"/>。</returns>
     public static IServiceCollection AddTaktWpf(this IServiceCollection services)
     {
         services.AddSingleton<ITaktAppStatusService, TaktAppStatusService>();
         services.AddSingleton<ITaktDialogService, TaktDialogService>();
         services.AddSingleton<TaktDbConnectionViewModel>();
+        services.AddSingleton<TaktShellViewModel>();
         services.AddTransient<TaktLoginViewModel>();
         services.AddTransient<TaktLoginWindow>();
-        services.AddSingleton<TaktEcnImportViewModel>();
-        services.AddSingleton<TaktEcnQueryViewModel>();
         services.AddSingleton<TaktMainViewModel>();
         services.AddTransient<TaktMainWindow>();
         return services;

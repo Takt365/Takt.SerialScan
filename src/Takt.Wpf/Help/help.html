@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>序号扫描 — 帮助</title>
+  <style>
+    :root { color-scheme: light; --fg: #202124; --muted: #5f6368; --bd: #dadce0; --bg: #fff; --accent: #4285F4; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --fg: #e8eaed; --muted: #9aa0a6; --bd: #3c4043; --bg: #202124; --accent: #8ab4f8; }
+    }
+    :root[data-theme="light"] { color-scheme: light; --fg: #202124; --muted: #5f6368; --bd: #dadce0; --bg: #fff; --accent: #4285F4; }
+    :root[data-theme="dark"] { color-scheme: dark; --fg: #e8eaed; --muted: #9aa0a6; --bd: #3c4043; --bg: #202124; --accent: #8ab4f8; }
+    body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0; background: var(--bg); color: var(--fg); line-height: 1.55; }
+    header { padding: 20px 24px; border-bottom: 1px solid var(--bd); }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; color: var(--muted); }
+    nav { padding: 12px 24px; border-bottom: 1px solid var(--bd); display: flex; flex-wrap: wrap; gap: 12px; }
+    nav a { color: var(--accent); text-decoration: none; }
+    main { max-width: 880px; padding: 20px 24px 48px; }
+    h2 { font-size: 1.2rem; margin-top: 1.6em; border-bottom: 1px solid var(--bd); padding-bottom: 6px; }
+    code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.92em; }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>序号扫描 — 使用帮助</h1>
+    <p>算节拍 · 调平衡 · 稳产线</p>
+    <p>通过扫描序号完成入库、出库与库存查询（业务功能逐步开放）。</p>
+  </header>
+  <nav>
+    <a href="#about">关于</a>
+    <a href="#scan-in">扫描入库</a>
+    <a href="#scan-out">扫描出库</a>
+    <a href="#master">基础数据</a>
+    <a href="#report">报表查询</a>
+    <a href="#system">系统信息</a>
+  </nav>
+  <main>
+    <h2 id="about">关于</h2>
+    <p>工程简称 <code>SerialScan</code>。左侧导航：系统信息、扫描入库、扫描出库、基础数据、报表查询与系统帮助。</p>
+
+    <h2 id="scan-in">扫描入库</h2>
+    <p>扫描物料序号并写入库存（功能开发中）。</p>
+
+    <h2 id="scan-out">扫描出库</h2>
+    <p>扫描序号并从库存扣减（功能开发中）。</p>
+
+    <h2 id="master">基础数据</h2>
+    <p>维护物料、仓库、序号规则等主数据（功能开发中）。</p>
+
+    <h2 id="report">报表查询</h2>
+    <p>查询入出库流水与库存报表（功能开发中）。</p>
+
+    <h2 id="system">系统信息</h2>
+    <p>查看当前内部库连接摘要。数据库连接在 <code>appsettings.json</code> 的 <code>ConnectionStrings:Default</code> 与 <code>Database:InitDb</code> 中配置。</p>
+  </main>
+</body>
+</html>

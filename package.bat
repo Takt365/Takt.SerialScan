@@ -4,7 +4,7 @@ cd /d "%~dp0"
 
 set "PUBLISH_ROOT=%~dp0artifacts\publish"
 set "SETUP_DIR=%~dp0artifacts\setup"
-set "ISS=%~dp0setup\Takt.EcnTxt.iss"
+set "ISS=%~dp0setup\Takt.SerialScan.iss"
 set "ISCC_PATH_FILE=%~dp0artifacts\tools\iscc.path"
 set "PROPS_OUT=%~dp0artifacts\tools\directory-build.props.env"
 

@@ -21,9 +21,9 @@ if errorlevel 1 exit /b 1
 
 echo.
 echo [Takt] --- 开始编译 ---
-dotnet restore "Takt.EcnTxt.slnx"
+dotnet restore "Takt.SerialScan.slnx"
 if errorlevel 1 exit /b 1
-dotnet build "Takt.EcnTxt.slnx" -c %CONFIG% --no-restore
+dotnet build "Takt.SerialScan.slnx" -c %CONFIG% --no-restore
 if errorlevel 1 (
   echo [Takt] 编译失败。
   exit /b 1
