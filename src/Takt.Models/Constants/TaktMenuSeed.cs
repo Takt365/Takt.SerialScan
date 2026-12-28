@@ -195,8 +195,8 @@ public static class TaktMenuSeed
         Row("BTN_SCAN_LOG_RUN_RELOAD", "运行日志刷新", TaktMenuTypes.Button, "MENU_SCAN_LOG_RUN", 3, TaktPermCodes.ActionLogRunReload, 204, "entity.btn.scan_log_run_reload", null, 1),
         Row("BTN_SCAN_LOG_RUN_EXPORT", "运行日志导出", TaktMenuTypes.Button, "MENU_SCAN_LOG_RUN", 3, TaktPermCodes.ActionLogRunExport, 205, "entity.btn.scan_log_run_export", null, 1),
         Row(TaktPermCodes.MenuCodeHelp, "系统帮助", TaktMenuTypes.Directory, null, 1, TaktPermCodes.MenuHelp, 210, "entity.dir.scan_help", "Help", 0),
-        Row("MENU_SCAN_HELP_DOC", "查看文档", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpDoc, 211, "entity.menu.scan_help_doc", "HelpView", 0),
-        Row("MENU_SCAN_HELP_LICENSE", "查看许可", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpLicense, 212, "entity.menu.scan_help_license", "HelpLicense", 0),
+        Row("MENU_SCAN_HELP_DOC", "文档", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpDoc, 211, "entity.menu.scan_help_doc", "HelpView", 0),
+        Row("MENU_SCAN_HELP_LICENSE", "许可", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpLicense, 212, "entity.menu.scan_help_license", "HelpLicense", 0),
         Row("MENU_SCAN_HELP_ABOUT", "关于序号扫描", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpAbout, 213, "entity.menu.scan_help_about", "HelpAbout", 0),
         Row("MENU_SCAN_SYSTEM", "系统信息", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuSystem, 214, "entity.menu.scan_system", "System", 0),
         Row("BTN_SCAN_SYSTEM_RELOAD", "系统信息刷新", TaktMenuTypes.Button, "MENU_SCAN_SYSTEM", 3, TaktPermCodes.ActionSystemReload, 215, "entity.btn.scan_system_reload", null, 1)

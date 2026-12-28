@@ -164,8 +164,8 @@ win-x86_64 安装程序按本机位数安装 win-x86 或 win-x64 程序。GitHub
 
 左侧「系统帮助」展开后：
 
-- **查看手册**：应用内手册窗，加载 `Docs\Guides\{语言}\index.html`
-- **查看许可**：专有许可与版权说明
+- **文档**：应用内手册窗，加载 `Docs\Guides\{语言}\index.html`
+- **许可**：专有许可与版权说明
 - **关于程序**：产品名、版本、开发者
 
 合栏时下级以图标按钮弹出（Tooltip 为文案）。
@@ -217,11 +217,11 @@ win-x86_64 安装程序按本机位数安装 win-x86 或 win-x64 程序。GitHub
 </p>
 
 <p align="center">
-  <img src="src/Takt.Wpf/Docs/Images/zh-CN/help.png" alt="查看文档" width="860" />
+  <img src="src/Takt.Wpf/Docs/Images/zh-CN/help.png" alt="文档" width="860" />
 </p>
 
 <p align="center">
-  <img src="src/Takt.Wpf/Docs/Images/zh-CN/license.png" alt="查看许可" width="860" />
+  <img src="src/Takt.Wpf/Docs/Images/zh-CN/license.png" alt="许可" width="860" />
 </p>
 
 <p align="center">
@@ -241,8 +241,8 @@ win-x86_64 安装程序按本机位数安装 win-x86 或 win-x64 程序。GitHub
 | `src/Takt.Wpf/Docs/Images/{语言}/report.png` | 报表查询 |
 | `src/Takt.Wpf/Docs/Images/{语言}/perm.png` | 身份认证 |
 | `src/Takt.Wpf/Docs/Images/{语言}/language.png` | 本地化 |
-| `src/Takt.Wpf/Docs/Images/{语言}/help.png` | 查看文档 |
-| `src/Takt.Wpf/Docs/Images/{语言}/license.png` | 查看许可 |
+| `src/Takt.Wpf/Docs/Images/{语言}/help.png` | 文档 |
+| `src/Takt.Wpf/Docs/Images/{语言}/license.png` | 许可 |
 | `src/Takt.Wpf/Docs/Images/{语言}/about.png` | 关于 |
 
 语言目录：`zh-CN`、`en-US`、`ja-JP`、`zh-HK`。
