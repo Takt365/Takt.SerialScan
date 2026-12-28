@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  复制为程序目录下的 SerialScanMail.xml 后填写真实值。
+  本文件可入库；SerialScanMail.xml 含密码密文，禁止入库。
+  Sender/@PasswordEncrypted：Windows DPAPI（CurrentUser）Base64 密文。
+  解锁密码邮件发送至 /Root/Unlock/Recipients/To，有效期 5 分钟。
+-->
+<Root>
+  <Smtp Server="mail.teac.com.cn" Port="465" Encryption="SslOnConnect" TimeoutSeconds="120" />
+  <Unlock>
+    <Sender Address="itsup@teac.com.cn" Name="DTA IT部 - 序号扫描"
+            UserName="itsup@teac.com.cn" PasswordEncrypted="" />
+    <Recipients>
+      <To>
+        <Add Address="bukan05@teac.com.cn" Name="DTA 部管课 胡选杰" />
+      </To>
+    </Recipients>
+  </Unlock>
+</Root>

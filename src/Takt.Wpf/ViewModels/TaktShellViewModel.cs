@@ -1,4 +1,4 @@
-﻿// ========================================
+// ========================================
 // 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Wpf.ViewModels
 // 文件名称：TaktShellViewModel.cs
@@ -10,8 +10,8 @@
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
-using Takt.Models.Options;
-using Takt.Wpf.Helpers;
+using Takt.Models.Common;
+using Takt.Wpf.Localization;
 using Takt.Wpf.Services;
 
 namespace Takt.Wpf.ViewModels;
@@ -43,18 +43,24 @@ public sealed class TaktShellViewModel
         Connection = connection;
         _appStatus = appStatus;
         EnvironmentDbText = TaktDocsScreenshotMode.Enabled
-            ? TaktDocsScreenshotMode.MaskDb
+            ? TaktLocalizer.T(TaktDocsScreenshotMode.MaskDb)
             : BuildEnvironmentDbText();
     }
 
     /// <summary>
     /// 帮助菜单失败时写入状态栏。
     /// </summary>
-    public void ShowStatusMessage(string message) => _appStatus.Set("提示", message);
+    public void ShowStatusMessage(string message) => _appStatus.Set("ui.text.tips.label", message);
 
+    /// <summary>
+    /// 拼当前内部库摘要。
+    /// </summary>
+    /// <returns>
+    /// 服务器、数据库与工作模式。
+    /// </returns>
     private string BuildEnvironmentDbText()
     {
-        var mode = TaktDbWorkModeHelper.GetDisplayName(Connection.WorkMode);
-        return $"{Connection.Server} / {Connection.Database}（{mode}）";
+        var mode = TaktLocalizer.T(TaktDbWorkModeHelper.GetDisplayName(Connection.WorkMode));
+        return Connection.Server + " / " + Connection.Database + "（" + mode + "）";
     }
 }

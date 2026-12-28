@@ -1,4 +1,4 @@
-﻿// ========================================
+// ========================================
 // 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Wpf.Composition
 // 文件名称：TaktWpfServiceCollectionExtensions.cs
@@ -31,8 +31,17 @@ public static class TaktWpfServiceCollectionExtensions
         services.AddSingleton<ITaktDialogService, TaktDialogService>();
         services.AddSingleton<TaktDbConnectionViewModel>();
         services.AddSingleton<TaktShellViewModel>();
+        services.AddSingleton<TaktScanInViewModel>();
+        services.AddSingleton<TaktScanOutViewModel>();
+        services.AddSingleton<TaktMasterDataViewModel>();
+        services.AddSingleton<TaktReportViewModel>();
+        services.AddSingleton<TaktSerialProcessViewModel>();
+        services.AddSingleton<TaktPermViewModel>();
+        services.AddSingleton<TaktLanguageManageViewModel>();
+        services.AddSingleton<TaktTranslationManageViewModel>();
         services.AddTransient<TaktLoginViewModel>();
         services.AddTransient<TaktLoginWindow>();
+        services.AddSingleton<TaktSystemLogViewModel>();
         services.AddSingleton<TaktMainViewModel>();
         services.AddTransient<TaktMainWindow>();
         return services;

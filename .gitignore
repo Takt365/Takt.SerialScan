@@ -17,3 +17,8 @@ artifacts/
 ## 含真实连接串，禁止入库（仓库只提交 appsettings.example.json）
 src/Takt.Wpf/appsettings.json
 appsettings.*.local.json
+
+## 含 SMTP 密码密文，禁止入库（仓库只提交 SerialScanMail.example.xml）
+src/Takt.Wpf/SerialScanMail.xml
+**/SerialScanMail.xml
+!**/SerialScanMail.example.xml

@@ -1,4 +1,4 @@
-﻿// ========================================
+// ========================================
 // 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Infrastructure.DependencyInjection
 // 文件名称：TaktInfrastructureServiceCollectionExtensions.cs
@@ -11,6 +11,12 @@
 // ========================================
 
 using Microsoft.Extensions.DependencyInjection;
+using Takt.Infrastructure.Repositories;
+using Takt.Models.Repositories;
+using Takt.Infrastructure.Db;
+using Takt.Infrastructure.Mail;
+using Takt.Models.Ports;
+using Takt.Infrastructure.Security;
 
 namespace Takt.Infrastructure.DependencyInjection;
 
@@ -20,7 +26,16 @@ namespace Takt.Infrastructure.DependencyInjection;
 public static class TaktInfrastructureServiceCollectionExtensions
 {
     /// <summary>
-    /// 注册基础设施单例（当前无额外仓储）。
+    /// 注册基础设施单例（邮件等）。
     /// </summary>
-    public static IServiceCollection AddTaktInfrastructure(this IServiceCollection services) => services;
+    public static IServiceCollection AddTaktInfrastructure(this IServiceCollection services)
+    {
+        services.AddSingleton<TaktDbContext>();
+        services.AddSingleton<ITaktDbContext>(sp => sp.GetRequiredService<TaktDbContext>());
+        services.AddSingleton<ITaktMailClient, TaktMailClient>();
+        services.AddSingleton(typeof(ITaktRepository<>), typeof(TaktRepository<>));
+        services.AddSingleton<ITaktRbacStore, TaktRbacStore>();
+        services.AddSingleton<ITaktCurrentUser, TaktCurrentUser>();
+        return services;
+    }
 }
