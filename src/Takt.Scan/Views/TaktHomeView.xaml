@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ========================================
+     项目名称：节拍·Takt.SerialScan
+     命名空间：Takt.Scan.Views
+     文件名称：TaktHomeView.xaml
+     创建时间：2026-12-24
+     创建人：Takt365(Cursor AI)
+     功能描述：主页：照 WinUI Gallery HomePageHeader。上半区为横幅：背景渐变上铺 takt-header.png（UniformToFill，上移 100），
+              整块按不透明度蒙版在 75%～85% 处渐隐；右上角放应用 logo；身份认证、本地化、系统日志、系统帮助四张亚克力卡片底边与上半区底边平齐。
+              下半区以应用 logo 平铺为背景（不透明度 0.05），居中放快捷入口。图标按入口使用不同颜色。
+
+     版权信息：Copyright (c) 2026 Takt All rights reserved.
+     免责声明：此软件使用 MIT License，作者不承担任何使用风险。
+     ======================================== -->
+<UserControl
+    x:Class="Takt.Scan.Views.TaktHomeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="using:Takt.Scan.Localization">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <LinearGradientBrush x:Key="HomeHeroBackgroundBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+            <GradientStop Offset="0" Color="#CED8E4" />
+            <GradientStop Offset="1" Color="#D5DBE3" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="HomeHeroForegroundBrush" Color="Black" />
+          <x:Double x:Key="HomeHeroImageOpacity">0.5</x:Double>
+          <LinearGradientBrush x:Key="HomeHeroMaskBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+            <GradientStop Offset="0" Color="#FFFFFFFF" />
+            <GradientStop Offset="0.75" Color="#FFFFFFFF" />
+            <GradientStop Offset="0.85" Color="#00FFFFFF" />
+            <GradientStop Offset="1" Color="#00FFFFFF" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="HomeTilePermBrush" Color="#0F6CBD" />
+          <SolidColorBrush x:Key="HomeTileCultureBrush" Color="#107C10" />
+          <SolidColorBrush x:Key="HomeTileLogBrush" Color="#CA5010" />
+          <SolidColorBrush x:Key="HomeTileHelpBrush" Color="#8764B8" />
+          <SolidColorBrush x:Key="HomeTileScanInBrush" Color="#107C10" />
+          <SolidColorBrush x:Key="HomeTileScanOutBrush" Color="#CA5010" />
+          <SolidColorBrush x:Key="HomeTileMasterBrush" Color="#8764B8" />
+          <SolidColorBrush x:Key="HomeTileImportBrush" Color="#0F6CBD" />
+          <SolidColorBrush x:Key="HomeTileQueryBrush" Color="#038387" />
+          <SolidColorBrush x:Key="HomeTileScheduleBrush" Color="#8764B8" />
+          <SolidColorBrush x:Key="HomeTileSettingsBrush" Color="#4F6BED" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="HomeHeroBackgroundBrush" Color="#020B20" />
+          <SolidColorBrush x:Key="HomeHeroForegroundBrush" Color="White" />
+          <x:Double x:Key="HomeHeroImageOpacity">0.5</x:Double>
+          <LinearGradientBrush x:Key="HomeHeroMaskBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+            <GradientStop Offset="0" Color="#FF000000" />
+            <GradientStop Offset="0.75" Color="#FF000000" />
+            <GradientStop Offset="0.85" Color="#00000000" />
+            <GradientStop Offset="1" Color="#00000000" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="HomeTilePermBrush" Color="#479EF5" />
+          <SolidColorBrush x:Key="HomeTileCultureBrush" Color="#54B054" />
+          <SolidColorBrush x:Key="HomeTileLogBrush" Color="#F7894A" />
+          <SolidColorBrush x:Key="HomeTileHelpBrush" Color="#B4A0FF" />
+          <SolidColorBrush x:Key="HomeTileScanInBrush" Color="#54B054" />
+          <SolidColorBrush x:Key="HomeTileScanOutBrush" Color="#F7894A" />
+          <SolidColorBrush x:Key="HomeTileMasterBrush" Color="#B4A0FF" />
+          <SolidColorBrush x:Key="HomeTileImportBrush" Color="#479EF5" />
+          <SolidColorBrush x:Key="HomeTileQueryBrush" Color="#4BC4C8" />
+          <SolidColorBrush x:Key="HomeTileScheduleBrush" Color="#B4A0FF" />
+          <SolidColorBrush x:Key="HomeTileSettingsBrush" Color="#93A4F4" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <Style x:Key="HomeHeaderTileStyle" TargetType="Grid">
+        <Setter Property="Width" Value="232" />
+        <Setter Property="Height" Value="172" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Background" Value="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}" />
+      </Style>
+      <Style x:Key="HomeHeaderTileButtonStyle" TargetType="HyperlinkButton" BasedOn="{StaticResource DefaultHyperlinkButtonStyle}">
+        <Setter Property="Padding" Value="-1" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}" />
+      </Style>
+      <Style x:Key="HomeHeaderTileIconStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+      </Style>
+      <Style x:Key="HomeHeaderTileGoStyle" TargetType="FontIcon">
+        <Setter Property="Margin" Value="-12" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+      </Style>
+      <Style x:Key="HomeHeaderTileTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+      </Style>
+      <Style x:Key="HomeHeaderTileHintStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="MaxLines" Value="3" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      </Style>
+      <Style x:Key="HomeTileButtonStyle" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Width" Value="320" />
+        <Setter Property="Height" Value="90" />
+        <Setter Property="Padding" Value="16,14" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+      </Style>
+      <Style x:Key="HomeTileIconBoxStyle" TargetType="Border">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+      </Style>
+      <Style x:Key="HomeTileIconStyle" TargetType="FontIcon">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="White" />
+      </Style>
+      <Style x:Key="HomeTileTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+        <Setter Property="Margin" Value="0,0,0,2" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+      </Style>
+      <Style x:Key="HomeTileHintStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="MaxLines" Value="2" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      </Style>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Grid x:Name="grdHome">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" MinHeight="360" />
+      <RowDefinition Height="*" MinHeight="140" />
+    </Grid.RowDefinitions>
+
+    <Grid x:Name="grdHero" CornerRadius="8,8,0,0">
+      <Grid x:Name="grdHeroMaskRoot">
+        <Border x:Name="brdHeroMask" IsHitTestVisible="False">
+          <Rectangle Fill="{ThemeResource HomeHeroMaskBrush}" />
+        </Border>
+        <Grid x:Name="grdHeroContent">
+          <Grid x:Name="grdHeroImage" Margin="0,-100,0,0" Background="{ThemeResource HomeHeroBackgroundBrush}">
+            <Image x:Name="imgHeroHeader"
+                Source="ms-appx:///Assets/takt-header.png"
+                Stretch="UniformToFill"
+                Opacity="{ThemeResource HomeHeroImageOpacity}" />
+          </Grid>
+        </Grid>
+      </Grid>
+      <Image x:Name="imgHeroLogo"
+          Width="64"
+          Height="64"
+          Margin="0,24,24,0"
+          HorizontalAlignment="Right"
+          VerticalAlignment="Top"
+          Stretch="Uniform"
+          IsHitTestVisible="False"
+          Source="ms-appx:///Assets/takt-scan.png" />
+      <StackPanel x:Name="pnlHeroText" Margin="36,48,36,0" VerticalAlignment="Top">
+        <TextBlock x:Name="tbHeroSlogan"
+            Text="{loc:TaktDynamicResource Key='ui.text.brandslogan.label'}"
+            Style="{StaticResource BodyTextBlockStyle}"
+            Foreground="{ThemeResource HomeHeroForegroundBrush}" />
+        <TextBlock x:Name="tbHeroTitle"
+            Text="{loc:TaktDynamicResource Key='ui.text.serialnumberscanning.label'}"
+            Style="{StaticResource TitleLargeTextBlockStyle}"
+            Foreground="{ThemeResource HomeHeroForegroundBrush}" />
+        <TextBlock x:Name="tbHeroCaption"
+            Text="{loc:TaktDynamicResource Key='ui.text.lettheproductionlinefollowthecustomersrhythm.label'}"
+            Style="{StaticResource BodyTextBlockStyle}"
+            Foreground="{ThemeResource HomeHeroForegroundBrush}" />
+      </StackPanel>
+      <ScrollViewer
+          VerticalAlignment="Bottom"
+          HorizontalScrollMode="Enabled"
+          HorizontalScrollBarVisibility="Hidden"
+          VerticalScrollMode="Disabled"
+          VerticalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="pnlHeaderTiles" Margin="36,0,36,0" Orientation="Horizontal" Spacing="12" />
+      </ScrollViewer>
+    </Grid>
+
+    <Grid x:Name="grdHomeLower"
+        Grid.Row="1"
+        SizeChanged="OnHomeLowerSizeChanged">
+      <Canvas x:Name="grdHomeLogoTiles"
+          IsHitTestVisible="False"
+          Opacity="0.05" />
+      <ScrollViewer
+          VerticalAlignment="Center"
+          HorizontalScrollMode="Enabled"
+          HorizontalScrollBarVisibility="Auto"
+          VerticalScrollMode="Disabled"
+          VerticalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="pnlTiles" Margin="36,0,36,0" Orientation="Horizontal" Spacing="12" />
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

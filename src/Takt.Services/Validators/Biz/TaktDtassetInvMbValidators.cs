@@ -27,11 +27,11 @@ public sealed class TaktDtassetInvMbCreateValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvMbCreateValidator()
     {
         RuleFor(x => x.Mb001)
-            .NotEmpty().WithMessage("ui.text.text32dc3f1c.required")
+            .NotEmpty().WithMessage("ui.text.itemnocannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n207.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.productnumbercontainsspecialcharacte.invalid");
         RuleFor(x => x.Mb002)
-            .NotEmpty().WithMessage("ui.text.text6ec05162.required")
+            .NotEmpty().WithMessage("ui.text.itemnamecannotbeempty.required")
             .MaximumLength(40).WithMessage("ui.text.n404.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.productnamecontainsspecialcharacters.invalid");
         RuleFor(x => x.Mb004)
@@ -51,19 +51,19 @@ public sealed class TaktDtassetInvMbUpdateValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvMbUpdateValidator()
     {
         RuleFor(x => x.Mb001)
-            .NotEmpty().WithMessage("ui.text.text32dc3f1c.required")
+            .NotEmpty().WithMessage("ui.text.itemnocannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n207.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.productnumbercontainsspecialcharacte.invalid");
         RuleFor(x => x.Mb002)
-            .NotEmpty().WithMessage("ui.text.text6ec05162.required")
+            .NotEmpty().WithMessage("ui.text.itemnamecannotbeempty.required")
             .MaximumLength(40).WithMessage("ui.text.n404.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.productnamecontainsspecialcharacters.invalid");
         RuleFor(x => x.Mb004)
             .MaximumLength(4).WithMessage("ui.text.n4.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.propertiescontainsspecialcharactersp.invalid");
         RuleFor(x => x.OriginalMb001)
-            .NotEmpty().WithMessage("ui.text.textbcd40c9.required")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text2a0e0719.invalid");
+            .NotEmpty().WithMessage("ui.text.originalitemnocannotbeempty.required")
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.originalitemnocontainsspecialcharactersp.invalid");
     }
 }
 
@@ -78,11 +78,11 @@ public sealed class TaktDtassetInvMbImportValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvMbImportValidator()
     {
         RuleFor(x => x.Mb001)
-            .NotEmpty().WithMessage("ui.text.text32dc3f1c.required")
+            .NotEmpty().WithMessage("ui.text.itemnocannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n207.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.productnumbercontainsspecialcharacte.invalid");
         RuleFor(x => x.Mb002)
-            .NotEmpty().WithMessage("ui.text.text6ec05162.required")
+            .NotEmpty().WithMessage("ui.text.itemnamecannotbeempty.required")
             .MaximumLength(40).WithMessage("ui.text.n404.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.productnamecontainsspecialcharacters.invalid");
         RuleFor(x => x.Mb004)

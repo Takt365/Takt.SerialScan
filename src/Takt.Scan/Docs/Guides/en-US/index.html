@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Serial Scan — Help</title>
+  <style>
+    :root { color-scheme: light; --fg: #202124; --muted: #5f6368; --bd: #dadce0; --bg: #fff; --accent: #4285F4; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --fg: #e8eaed; --muted: #9aa0a6; --bd: #3c4043; --bg: #202124; --accent: #8ab4f8; }
+    }
+    :root[data-theme="light"] { color-scheme: light; --fg: #202124; --muted: #5f6368; --bd: #dadce0; --bg: #fff; --accent: #4285F4; }
+    :root[data-theme="dark"] { color-scheme: dark; --fg: #e8eaed; --muted: #9aa0a6; --bd: #3c4043; --bg: #202124; --accent: #8ab4f8; }
+    body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0; background: var(--bg); color: var(--fg); line-height: 1.55; }
+    header { padding: 20px 24px; border-bottom: 1px solid var(--bd); }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; color: var(--muted); }
+    nav { padding: 12px 24px; border-bottom: 1px solid var(--bd); display: flex; flex-wrap: wrap; gap: 12px; }
+    nav a { color: var(--accent); text-decoration: none; }
+    main { max-width: 880px; padding: 20px 24px 48px; }
+    h2 { font-size: 1.2rem; margin-top: 1.6em; border-bottom: 1px solid var(--bd); padding-bottom: 6px; }
+    code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.92em; }
+    ul { padding-left: 1.25rem; }
+    img.shot { display: block; max-width: 100%; height: auto; margin: 12px 0; border: 1px solid var(--bd); }
+    figure.shot { margin: 16px 0; }
+    figcaption { color: var(--muted); font-size: 0.92em; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Serial Scan — Help</h1>
+    <p>Calculate takt · Balance the line · Stabilize production</p>
+    <p>Scan serial numbers for inbound, outbound, and inventory inquiry. Features are being rolled out.</p>
+  </header>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#scan-in">Scan in</a>
+    <a href="#scan-out">Scan out</a>
+    <a href="#master">Master data</a>
+    <a href="#report">Reports</a>
+    <a href="#system">System Info</a>
+    <a href="#shots">Screenshots</a>
+  </nav>
+  <main>
+    <h2 id="about">About</h2>
+    <p>Project code <code>SerialScan</code>. Left navigation: System Info, Scan in, Scan out, Master data, Reports, and Help.</p>
+
+    <h2 id="scan-in">Scan in</h2>
+    <p>Scan a material serial number and write it to inventory. The table below lists every record of this scan session, newest first.</p>
+
+    <h2 id="scan-out">Scan out</h2>
+    <p>Scan a serial number and deduct it from inventory. The table below lists every record of this scan session, newest first.</p>
+
+    <h2 id="master">Master data</h2>
+    <p>Maintain materials, warehouses, serial rules, and other master data. Feature in development.</p>
+
+    <h2 id="report">Reports</h2>
+    <p>Query inbound/outbound history and inventory reports. Feature in development.</p>
+
+    <h2 id="system">System Info</h2>
+    <p>View the current internal database connection summary. Configure the connection in <code>appsettings.json</code> under <code>ConnectionStrings:Default</code> and <code>Database:InitDb</code>.</p>
+    <h2 id="shots">Screenshots</h2>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/login.png" alt="Sign-in window" />
+      <figcaption>Sign-in window</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/main.png" alt="Main window" />
+      <figcaption>Main window</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/system.png" alt="System Info" />
+      <figcaption>System Info</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/scan-in.png" alt="Scan in" />
+      <figcaption>Scan in</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/scan-out.png" alt="Scan out" />
+      <figcaption>Scan out</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/master.png" alt="Master data" />
+      <figcaption>Master data</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/process.png" alt="Serial process" />
+      <figcaption>Serial process</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/report.png" alt="Reports" />
+      <figcaption>Reports</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/perm.png" alt="Identity" />
+      <figcaption>Identity</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/culture.png" alt="Localization" />
+      <figcaption>Localization</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/help.png" alt="Docs" />
+      <figcaption>Docs</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/license.png" alt="License" />
+      <figcaption>License</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="shot" src="../../Images/en-US/about.png" alt="About" />
+      <figcaption>About</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

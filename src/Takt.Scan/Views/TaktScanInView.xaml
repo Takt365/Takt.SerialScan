@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ========================================
+     项目名称：节拍·Takt.SerialScan
+     命名空间：Takt.Scan.Views
+     文件名称：TaktScanInView.xaml
+     创建时间：2026-12-18
+     创建人：Takt365(Cursor AI)
+     功能描述：扫描入库页，下方实时表格显示本次扫描全部记录，最近的在上方。
+
+     版权信息：Copyright (c) 2026 Takt All rights reserved.
+     免责声明：此软件使用 MIT License，作者不承担任何使用风险。
+     ======================================== -->
+<UserControl
+    x:Class="Takt.Scan.Views.TaktScanInView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="using:Takt.Scan.Localization"
+    xmlns:grid="using:CommunityToolkit.WinUI.UI.Controls"
+    xmlns:tables="using:Takt.Scan.Controls">
+  <Grid RowSpacing="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Grid ColumnSpacing="16" RowSpacing="12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="88" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <Grid VerticalAlignment="Center">
+        <TextBlock
+            Text="{loc:TaktDynamicResource Key='ui.text.barcode2.label'}"
+            VerticalAlignment="Center"
+            Visibility="{Binding IsUnlockVisible, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        <TextBlock
+            Text="{loc:TaktDynamicResource Key='ui.text.unlock.label'}"
+            VerticalAlignment="Center"
+            Visibility="{Binding IsUnlockVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+      </Grid>
+      <Grid Grid.Column="1">
+        <TextBox
+            x:Name="txtSerial"
+            Text="{Binding SerialText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            IsEnabled="{Binding IsSerialEnabled}"
+            PlaceholderText="{loc:TaktDynamicResource Key='ui.text.scanorentertheserialnumberandpressenter.placeholder'}"
+            FontSize="20"
+            MinHeight="48"
+            KeyDown="OnSerialKeyDown"
+            TextChanged="OnSerialTextChanged" />
+        <TextBox
+            x:Name="txtUnlock"
+            Text="{Binding UnlockText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            Visibility="{Binding IsUnlockVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+            PlaceholderText="{loc:TaktDynamicResource Key='ui.text.entertheunlockpasswordintheemailandpressenter.placeholder'}"
+            FontSize="20"
+            MinHeight="48"
+            KeyDown="OnUnlockKeyDown" />
+      </Grid>
+
+      <TextBlock Grid.Row="1" Text="{loc:TaktDynamicResource Key='ui.text.cumulative.label'}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+      <TextBlock
+          Grid.Row="1"
+          Grid.Column="1"
+          Text="{Binding TotalQty}"
+          FontSize="28"
+          FontWeight="SemiBold"
+          VerticalAlignment="Center"
+          Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+          Visibility="{Binding IsTotalQtyVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+      <TextBlock
+          Grid.Row="1"
+          Grid.Column="1"
+          Text="{Binding LastResultText}"
+          FontSize="20"
+          FontWeight="SemiBold"
+          VerticalAlignment="Center"
+          TextWrapping="WrapWholeWords"
+          Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+          Visibility="{Binding IsReadyHintVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+    </Grid>
+
+    <Border
+        Grid.Row="1"
+        Visibility="{Binding IsResultBannerVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+        Padding="12"
+        CornerRadius="8"
+        Background="{ThemeResource ControlFillColorSecondaryBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1">
+      <Grid>
+        <TextBlock
+            Text="{Binding LastResultText}"
+            TextWrapping="WrapWholeWords"
+            IsTextSelectionEnabled="True"
+            Visibility="{Binding IsLastResultError, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}" />
+        <TextBlock
+            Text="{Binding LastResultText}"
+            TextWrapping="WrapWholeWords"
+            IsTextSelectionEnabled="True"
+            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+            Visibility="{Binding IsLastResultError, Converter={StaticResource BoolToVisibilityConverter}}" />
+      </Grid>
+    </Border>
+
+    <tables:TaktDataTable
+        Grid.Row="2"
+        ShowQueryBar="False"
+        RefreshCommand="{Binding ReloadCommand}"
+        PagedSource="{Binding ScanRows}">
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.scantime.label'}" Binding="{Binding ScanTime}" Width="*" MinWidth="150" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.serialnumber.label'}" Binding="{Binding Serial}" Width="2*" MinWidth="180" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productnumber.label'}" Binding="{Binding PartNo}" Width="*" MinWidth="120" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.quantity.label'}" Binding="{Binding Qty}" Width="*" MinWidth="70" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.result.label'}" Binding="{Binding ResultText}" Width="*" MinWidth="80" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.description.label'}" Binding="{Binding Message}" Width="2*" MinWidth="160" />
+    </tables:TaktDataTable>
+  </Grid>
+</UserControl>

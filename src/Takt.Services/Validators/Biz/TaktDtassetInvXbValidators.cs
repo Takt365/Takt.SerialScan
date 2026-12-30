@@ -27,11 +27,11 @@ public sealed class TaktDtassetInvXbCreateValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvXbCreateValidator()
     {
         RuleFor(x => x.Xb001)
-            .NotEmpty().WithMessage("ui.text.text7e5bcb22.required")
+            .NotEmpty().WithMessage("ui.text.destinationcodecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2015.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.careercodecontainsspecialcharactersp.invalid");
         RuleFor(x => x.Xb002)
-            .NotEmpty().WithMessage("ui.text.text70396b9b.required")
+            .NotEmpty().WithMessage("ui.text.lasttwodigitsofitemnocannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.thelasttwodigitsoftheitemnumberconta.invalid");
     }
@@ -48,16 +48,16 @@ public sealed class TaktDtassetInvXbUpdateValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvXbUpdateValidator()
     {
         RuleFor(x => x.Xb001)
-            .NotEmpty().WithMessage("ui.text.text7e5bcb22.required")
+            .NotEmpty().WithMessage("ui.text.destinationcodecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2015.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.careercodecontainsspecialcharactersp.invalid");
         RuleFor(x => x.Xb002)
-            .NotEmpty().WithMessage("ui.text.text70396b9b.required")
+            .NotEmpty().WithMessage("ui.text.lasttwodigitsofitemnocannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.thelasttwodigitsoftheitemnumberconta.invalid");
         RuleFor(x => x.OriginalXb001)
-            .NotEmpty().WithMessage("ui.text.text442a6fef.required")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text20e904d7.invalid");
+            .NotEmpty().WithMessage("ui.text.originaldestinationcannotbeempty.required")
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.originaldestinationcontainsspecialcharac.invalid");
     }
 }
 
@@ -72,11 +72,11 @@ public sealed class TaktDtassetInvXbImportValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvXbImportValidator()
     {
         RuleFor(x => x.Xb001)
-            .NotEmpty().WithMessage("ui.text.text7e5bcb22.required")
+            .NotEmpty().WithMessage("ui.text.destinationcodecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2015.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.careercodecontainsspecialcharactersp.invalid");
         RuleFor(x => x.Xb002)
-            .NotEmpty().WithMessage("ui.text.text70396b9b.required")
+            .NotEmpty().WithMessage("ui.text.lasttwodigitsofitemnocannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.thelasttwodigitsoftheitemnumberconta.invalid");
     }

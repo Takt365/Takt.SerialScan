@@ -17,7 +17,7 @@
 #endif
 
 #define MyAppPublisher "节拍科技有限公司"
-#define MyAppExeName "Takt.Wpf.exe"
+#define MyAppExeName "Takt.Scan.exe"
 #define MyAppId "{{B8E4A2C7-1F93-4D60-A5E8-7C3B9D1F6A24}"
 #define MyUninstallIcon "takt-uninstall.ico"
 
@@ -33,7 +33,7 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=..\artifacts\setup
 OutputBaseFilename=Takt.SerialScan-{#MyAppVersion}{#MySetupTag}
-SetupIconFile=..\src\Takt.Wpf\Assets\takt-scan.ico
+SetupIconFile=..\src\Takt.Scan\Assets\takt-scan.ico
 UninstallDisplayIcon={app}\{#MyUninstallIcon}
 Compression=lzma2
 SolidCompression=yes

@@ -226,12 +226,12 @@ public sealed class TaktDtassetInvLbService : ITaktDtassetInvLbService
             if (TaktStringHelper.IsNullOrWhiteSpace(original))
             {
                 if (_dtassetInvLbRepository.ExistsAsync(x => x.Lb001 == key).GetAwaiter().GetResult())
-                    return (false, "ui.text.thedestinationcodealreadyexistspleasemod5e0956.message");
+                    return (false, "ui.text.thetransportationmethodcodealreadyexists.message");
                 _dtassetInvLbRepository.CreateAsync(new TaktDtassetInvLb { Lb001 = key, Lb002 = display }).GetAwaiter().GetResult();
                 return (true, "ui.text.thedestinationhasbeenadded.message");
             }
             if (!string.Equals(original, key, StringComparison.Ordinal))
-                return (false, "ui.text.thedestinationcodecannotbechangedduringmca0662.message");
+                return (false, "ui.text.thetransportationmethodcodecannotbechang.message");
             var rows = _dtassetInvLbRepository.UpdateAsync(x => x.Lb001 == original, x => new TaktDtassetInvLb { Lb002 = display }).GetAwaiter().GetResult();
             if (rows <= 0)
                 return (false, "ui.text.thedestinationtobemodifiedwasnotfound.message");

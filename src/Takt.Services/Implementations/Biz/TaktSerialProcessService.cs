@@ -151,7 +151,7 @@ public sealed class TaktSerialProcessService : ITaktSerialProcessService
             {
                 Success = true,
                 Message = TaktUiRuntime.Fill(
-                    "ui.text.inboundcompletedsourcesourcescountrecord7e8b28.success",
+                    "ui.text.inboundcompletedsourcerecordsexpandedrec.success",
                     ("sources.Count", sources.Count.ToString()),
                     ("rows.Count", rows.Count.ToString())),
                 SourceCount = sources.Count,
@@ -242,7 +242,7 @@ public sealed class TaktSerialProcessService : ITaktSerialProcessService
                 return new TaktSerialProcessResult
                 {
                     Success = false,
-                    Message = "ui.text.thebarcodeforthedaysdeparturefromthewareea355e.message"
+                    Message = "ui.text.thebarcodeforthedaysdeparturefromtheware.message"
                 };
 
             foreach (var row in rows)
@@ -254,7 +254,7 @@ public sealed class TaktSerialProcessService : ITaktSerialProcessService
             {
                 Success = true,
                 Message = TaktUiRuntime.Fill(
-                    "ui.text.outboundcompletedsourcesourcescountrecorf3283b.success",
+                    "ui.text.outboundcompletedsourcerecordsexpandedre.success",
                     ("sources.Count", sources.Count.ToString()),
                     ("rows.Count", rows.Count.ToString())),
                 SourceCount = sources.Count,

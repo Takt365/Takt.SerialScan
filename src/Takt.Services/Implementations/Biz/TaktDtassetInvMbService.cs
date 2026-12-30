@@ -230,7 +230,7 @@ public sealed class TaktDtassetInvMbService : ITaktDtassetInvMbService
             if (TaktStringHelper.IsNullOrWhiteSpace(original))
             {
                 if (_dtassetInvMbRepository.ExistsAsync(x => x.Mb001 == key).GetAwaiter().GetResult())
-                    return (false, "ui.text.theproductnumberalreadyexistspleasemodif4aae18.message");
+                    return (false, "ui.text.theproductnumberalreadyexistspleasemodif.message");
                 _dtassetInvMbRepository.CreateAsync(new TaktDtassetInvMb { Mb001 = key, Mb002 = name, Mb004 = attr }).GetAwaiter().GetResult();
                 return (true, "ui.text.thematerialhasbeenadded.message");
             }

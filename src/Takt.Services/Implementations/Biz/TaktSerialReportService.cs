@@ -220,6 +220,7 @@ public sealed class TaktSerialReportService : ITaktSerialReportService
             names.TryGetValue(partNo, out var partName);
             rows.Add(new TaktSerialReportDto
             {
+                Id = rows.Count + 1,
                 BizDate = (scan.InDate ?? string.Empty).Trim(),
                 PartNo = partNo,
                 PartName = partName ?? string.Empty,
@@ -265,6 +266,7 @@ public sealed class TaktSerialReportService : ITaktSerialReportService
             names.TryGetValue(partNo, out var partName);
             rows.Add(new TaktSerialReportDto
             {
+                Id = rows.Count + 1,
                 BizDate = (scan.OutDate ?? string.Empty).Trim(),
                 InvoiceNo = (scan.OutInvoice ?? string.Empty).Trim(),
                 PartNo = partNo,

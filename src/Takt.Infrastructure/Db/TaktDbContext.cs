@@ -31,7 +31,7 @@ namespace Takt.Infrastructure.Db;
 /// <c>Takt_Wpf_SerialScan_OperLog</c>、<c>Takt_Wpf_SerialScan_ProcessLog</c>、
 /// <c>Takt_Wpf_SerialScan_Menu</c>、<c>Takt_Wpf_SerialScan_User</c>、<c>Takt_Wpf_SerialScan_Role</c>、
 /// <c>Takt_Wpf_SerialScan_UserRole</c>、<c>Takt_Wpf_SerialScan_RoleMenu</c>、
-/// <c>Takt_Wpf_SerialScan_Language</c>、<c>Takt_Wpf_SerialScan_Translation</c>。
+/// <c>Takt_Wpf_SerialScan_Culture</c>、<c>Takt_Wpf_SerialScan_Translation</c>。
 /// DTASSET_* 业务表只读写，禁止 InitTables。
 /// </remarks>
 public sealed class TaktDbContext : ITaktDbContext, IDisposable
@@ -166,7 +166,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
     }
 
     /// <summary>
-    /// 按 SeedData 开关写入缺失的角色、用户、角色用户、菜单、角色菜单、语言与翻译。
+    /// 按 SeedData 开关写入或更新角色、用户、角色用户、菜单、角色菜单、语言与翻译。
     /// </summary>
     /// <param name="enabled">
     /// 是否写入种子；对应 Database:SeedData。

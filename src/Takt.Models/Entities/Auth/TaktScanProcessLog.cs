@@ -23,7 +23,7 @@ namespace Takt.Models.Entities.Auth;
 /// </summary>
 /// <remarks>
 /// 表名：Takt_Wpf_SerialScan_ProcessLog。与 <see cref="TaktScanOperLog"/> 同库（LeanSerial），仅本应用读写。
-/// 本机上下文字段与 ScanOperLog 一致：MachineName / SystemInfo / OsUiLanguage / CpuId / MacAddr。
+/// 本机上下文字段与 ScanOperLog 一致：MachineName / SystemInfo / OsUiCulture / CpuId / MacAddr。
 /// CreatedIpAddr 写当前激活网卡 IPv4。
 /// DTASSET_* 业务表不参与 CodeFirst。
 /// </remarks>
@@ -117,8 +117,8 @@ public class TaktScanProcessLog : TaktAuditEntityBase
     /// <summary>
     /// 系统 UI 语言（如 zh-CN）。
     /// </summary>
-    [SugarColumn(ColumnName = "OsUiLanguage", ColumnDescription = "语言", Length = 20, ColumnDataType = "nvarchar", IsNullable = false)]
-    public string OsUiLanguage { get; set; } = string.Empty;
+    [SugarColumn(ColumnName = "OsUiCulture", ColumnDescription = "语言", Length = 20, ColumnDataType = "nvarchar", IsNullable = false)]
+    public string OsUiCulture { get; set; } = string.Empty;
 
     /// <summary>
     /// CPU ID（WMI ProcessorId）。
@@ -131,26 +131,4 @@ public class TaktScanProcessLog : TaktAuditEntityBase
     /// </summary>
     [SugarColumn(ColumnName = "MacAddr", ColumnDescription = "MAC地址", Length = 100, ColumnDataType = "nvarchar", IsNullable = false)]
     public string MacAddr { get; set; } = string.Empty;
-
-    /// <summary>
-    /// 创建 IP 地址（当前激活网卡 IPv4）。
-    /// </summary>
-    [SugarColumn(ColumnName = "CreatedIpAddr", ColumnDescription = "创建IP", Length = 200, ColumnDataType = "nvarchar", IsNullable = false)]
-    public string CreatedIpAddr { get; set; } = string.Empty;
-
-    /// <summary>
-    /// 更新 IP 地址。
-    /// </summary>
-    [SugarColumn(ColumnName = "UpdatedIpAddr", ColumnDescription = "更新IP", Length = 200, ColumnDataType = "nvarchar", IsNullable = true)]
-    public string? UpdatedIpAddr { get; set; }
-
-    /// <summary>
-    /// 删除 IP 地址。
-    /// </summary>
-    /// <remarks>
-    /// 软删除时写入操作 IP；未删除时为空。
-    /// </remarks>
-    [SugarColumn(ColumnName = "DeletedIpAddr", ColumnDescription = "删除IP", Length = 200, ColumnDataType = "nvarchar", IsNullable = true)]
-    public string? DeletedIpAddr { get; set; }
-
 }

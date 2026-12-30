@@ -125,7 +125,7 @@ public sealed class TaktDtassetScannerAllService : ITaktDtassetScannerAllService
         TaktDtoValidator.EnsureValid(dto);
         var original = TaktStringHelper.IsNullOrWhiteSpace(dto.OriginalInSerial) ? dto.InSerial : dto.OriginalInSerial;
         var entity = await _dtassetScannerAllRepository.GetByIdAsync(original).ConfigureAwait(false)
-            ?? throw new InvalidOperationException("ui.text.text3cc4645e.message");
+            ?? throw new InvalidOperationException("ui.text.recorddoesnotexist.message");
         dto.Adapt(entity);
         if (!string.Equals(original, entity.InSerial, StringComparison.Ordinal))
         {

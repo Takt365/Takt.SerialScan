@@ -325,7 +325,7 @@ public sealed class TaktScanStockService : ITaktScanStockService
                 || TaktStringHelper.IsNullOrWhiteSpace(destCode)
                 || string.Equals(destCode, "Desc", StringComparison.OrdinalIgnoreCase))
             {
-                var msg = FormatLockMessage("ui.text.thebarcodeisinvalidorthedirectiondestina16c39e.invalid", sn);
+                var msg = FormatLockMessage("ui.text.thebarcodeisinvalidortheshippingdestinat.invalid", sn);
                 return TaktScanStockResult.Locked(WriteError(host, "Out", "BarcodeOrLookupInvalid", sn, msg));
             }
 
@@ -359,14 +359,14 @@ public sealed class TaktScanStockService : ITaktScanStockService
             var inExists = _scannerAllRepository.ExistsAsync(x => x.InSerial == sn).GetAwaiter().GetResult();
             if (!inExists)
             {
-                var msg = FormatLockMessage("ui.text.pleaseputinthewarehousefirstandthenoutof0c7ba3.error", sn);
+                var msg = FormatLockMessage("ui.text.receivetheitemintothewarehousebeforeship.error", sn);
                 return TaktScanStockResult.Locked(WriteError(host, "Out", "NotInStock", sn, msg));
             }
 
             var outExists = _scannerAllRepository.ExistsAsync(x => x.OutSerial == sn).GetAwaiter().GetResult();
             if (outExists)
             {
-                var msg = FormatLockMessage("ui.text.ithasbeenshippedoutofthewarehouseandtheeac313b.error", sn);
+                var msg = FormatLockMessage("ui.text.thisitemhasalreadybeenshippedoutunlockth.error", sn);
                 return TaktScanStockResult.Locked(WriteError(host, "Out", "AlreadyOut", sn, msg));
             }
 
@@ -464,7 +464,7 @@ public sealed class TaktScanStockService : ITaktScanStockService
                 true).GetAwaiter().GetResult().FirstOrDefault();
 
             if (row is null || row.Id <= 0)
-                return TaktScanStockResult.Fail("ui.text.unlockfailedpasswordisinvalidorexpiredvaed2cdf.invalid");
+                return TaktScanStockResult.Fail("ui.text.unlockfailedpasswordisinvalidorexpiredva.invalid");
 
             var host = _hostInfoService.GetCurrent();
             row.UnlockUsedAt = now;
@@ -556,7 +556,7 @@ public sealed class TaktScanStockService : ITaktScanStockService
                 SmtpPasswordLoadStatus = TaktStringHelper.IsNullOrWhiteSpace(passwordLoadStatus) ? string.Empty : passwordLoadStatus,
                 MachineName = host.MachineName,
                 SystemInfo = host.SystemInfo,
-                OsUiLanguage = host.OsUiLanguage,
+                OsUiCulture = host.OsUiCulture,
                 CpuId = host.CpuId,
                 MacAddr = host.MacAddress,
                 CreatedBy = TaktActor.Current,

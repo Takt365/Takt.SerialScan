@@ -26,11 +26,20 @@ namespace Takt.Models.Entities.Biz;
 /// <remarks>
 /// 表名：DTASSET_SCANNER_OUT。既有库表，禁止 CodeFirst 建表。
 /// 按日处理时由 DTASSET_SCANNER_ALL 出库行展开写入。
-/// 库主键：ID identity，当前实体未映射。
+/// 库主键：ID identity。
 /// </remarks>
 [SugarTable("DTASSET_SCANNER_OUT", "出库展开明细表")]
 public class TaktDtassetScannerOut
 {
+    /// <summary>
+    /// 主键。
+    /// </summary>
+    /// <remarks>
+    /// 列 ID。外部表自增主键。
+    /// </remarks>
+    [SugarColumn(ColumnName = "ID", ColumnDescription = "主键", IsPrimaryKey = true, IsIdentity = true)]
+    public int Id { get; set; }
+
     /// <summary>
     /// 出库日期。
     /// </summary>

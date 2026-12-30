@@ -27,7 +27,7 @@ public sealed class TaktDtassetScannerInSubCreateValidator : AbstractValidator<T
     public TaktDtassetScannerInSubCreateValidator()
     {
         RuleFor(x => x.Ins001)
-            .NotEmpty().WithMessage("ui.text.text4daa0f78.required")
+            .NotEmpty().WithMessage("ui.text.inbounddatecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2010.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.inbounddatecontainsspecialcharacters.invalid");
         RuleFor(x => x.Ins002)
@@ -35,7 +35,7 @@ public sealed class TaktDtassetScannerInSubCreateValidator : AbstractValidator<T
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.destinationcontainsspecialcharacters.invalid");
         RuleFor(x => x.Ins003)
             .MaximumLength(120).WithMessage("ui.text.n120.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text7ff8bdb4.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.summaryserialrangecontainsspecialcharact.invalid");
         RuleFor(x => x.Ins004)
             .GreaterThanOrEqualTo(0).WithMessage("ui.text.n0.label");
         RuleFor(x => x.Ins005)
@@ -64,7 +64,7 @@ public sealed class TaktDtassetScannerInSubUpdateValidator : AbstractValidator<T
     public TaktDtassetScannerInSubUpdateValidator()
     {
         RuleFor(x => x.Ins001)
-            .NotEmpty().WithMessage("ui.text.text4daa0f78.required")
+            .NotEmpty().WithMessage("ui.text.inbounddatecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2010.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.inbounddatecontainsspecialcharacters.invalid");
         RuleFor(x => x.Ins002)
@@ -72,7 +72,7 @@ public sealed class TaktDtassetScannerInSubUpdateValidator : AbstractValidator<T
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.destinationcontainsspecialcharacters.invalid");
         RuleFor(x => x.Ins003)
             .MaximumLength(120).WithMessage("ui.text.n120.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text7ff8bdb4.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.summaryserialrangecontainsspecialcharact.invalid");
         RuleFor(x => x.Ins004)
             .GreaterThanOrEqualTo(0).WithMessage("ui.text.n0.label");
         RuleFor(x => x.Ins005)
@@ -88,8 +88,8 @@ public sealed class TaktDtassetScannerInSubUpdateValidator : AbstractValidator<T
             .MaximumLength(20).WithMessage("ui.text.n2011.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.storagetimecontainsspecialcharacters.invalid");
         RuleFor(x => x.OriginalIns001)
-            .NotEmpty().WithMessage("ui.text.text5876b355.required")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text3fc30cc3.invalid");
+            .NotEmpty().WithMessage("ui.text.originaldatecannotbeempty.required")
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.originaldatecontainsspecialcharactersple.invalid");
     }
 }
 
@@ -104,7 +104,7 @@ public sealed class TaktDtassetScannerInSubImportValidator : AbstractValidator<T
     public TaktDtassetScannerInSubImportValidator()
     {
         RuleFor(x => x.Ins001)
-            .NotEmpty().WithMessage("ui.text.text4daa0f78.required")
+            .NotEmpty().WithMessage("ui.text.inbounddatecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2010.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.inbounddatecontainsspecialcharacters.invalid");
         RuleFor(x => x.Ins002)
@@ -112,7 +112,7 @@ public sealed class TaktDtassetScannerInSubImportValidator : AbstractValidator<T
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.destinationcontainsspecialcharacters.invalid");
         RuleFor(x => x.Ins003)
             .MaximumLength(120).WithMessage("ui.text.n120.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text7ff8bdb4.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.summaryserialrangecontainsspecialcharact.invalid");
         RuleFor(x => x.Ins004)
             .GreaterThanOrEqualTo(0).WithMessage("ui.text.n0.label");
         RuleFor(x => x.Ins005)

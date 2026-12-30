@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ========================================
+     项目名称：节拍·Takt.SerialScan
+     命名空间：Takt.Scan.Views
+     文件名称：TaktReportView.xaml
+     创建时间：2026-12-18
+     创建人：Takt365(Cursor AI)
+     功能描述：序号报表：日报/月报四个表格调用通用表格组件。
+
+     版权信息：Copyright (c) 2026 Takt All rights reserved.
+     免责声明：此软件使用 MIT License，作者不承担任何使用风险。
+     ======================================== -->
+<UserControl
+    x:Class="Takt.Scan.Views.TaktReportView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tabs="using:Takt.Scan.Controls"
+    xmlns:loc="using:Takt.Scan.Localization"
+    xmlns:grid="using:CommunityToolkit.WinUI.UI.Controls"
+    xmlns:tables="using:Takt.Scan.Controls">
+  <Grid>
+    <tabs:TaktSelectorTabs x:Name="tabSelector1">
+      <tabs:TaktSelectorTab x:Name="tbiSelector1" Header="{loc:TaktDynamicResource Key='ui.text.dailynewspaper.title'}" Hint="{loc:TaktDynamicResource Key='ui.text.dailynewspaper.hint'}">
+        <tabs:TaktSelectorTabs x:Name="tabSelector2">
+          <tabs:TaktSelectorTab x:Name="tbiSelector2" Header="{loc:TaktDynamicResource Key='ui.text.warehouse.title'}" Hint="{loc:TaktDynamicResource Key='ui.text.warehouse.hint'}">
+            <tables:TaktDataTable
+                Padding="8"
+                QueryCommand="{Binding QueryDailyInCommand}"
+                ResetCommand="{Binding ResetDailyInCommand}"
+                RefreshCommand="{Binding ReloadDailyInCommand}"
+                PagedSource="{Binding DailyIn}">
+              <tables:TaktDataTable.QueryFields>
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="72" />
+                    <ColumnDefinition Width="220" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{loc:TaktDynamicResource Key='ui.text.date.label'}" Style="{StaticResource TaktQueryLabelStyle}" />
+                  <CalendarDatePicker x:Name="dtpDailyDate" Grid.Column="1" Date="{Binding DailyDate, Mode=TwoWay}" PlaceholderText="{loc:TaktDynamicResource Key='ui.text.selectdate.placeholder'}" HorizontalAlignment="Stretch" MinHeight="36" />
+                </Grid>
+              </tables:TaktDataTable.QueryFields>
+              <tables:TaktDataTable.ToolbarContent>
+                <Button x:Name="btnExportDailyIn" Command="{Binding ExportDailyInCommand}" Style="{StaticResource ExportButtonStyle}" MinWidth="96" MinHeight="36" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.export.hint'}">
+                  <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <FontIcon Glyph="&#xEDE1;" FontSize="16" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:TaktDynamicResource Key='ui.text.export.label'}" />
+                  </StackPanel>
+                </Button>
+              </tables:TaktDataTable.ToolbarContent>
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.storagedate.label'}" Binding="{Binding BizDate}" Width="*" MinWidth="100" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productnumber.label'}" Binding="{Binding PartNo}" Width="*" MinWidth="120" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productname.label'}" Binding="{Binding PartName}" Width="2*" MinWidth="160" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.serialnumber.label'}" Binding="{Binding SerialNo}" Width="2*" MinWidth="180" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.quantity.label'}" Binding="{Binding Qty}" Width="*" MinWidth="70" />
+            </tables:TaktDataTable>
+          </tabs:TaktSelectorTab>
+          <tabs:TaktSelectorTab x:Name="tbiSelector3" Header="{loc:TaktDynamicResource Key='ui.text.outofwarehouse.title'}" Hint="{loc:TaktDynamicResource Key='ui.text.outofwarehouse.hint'}">
+            <tables:TaktDataTable
+                Padding="8"
+                QueryCommand="{Binding QueryDailyOutCommand}"
+                ResetCommand="{Binding ResetDailyOutCommand}"
+                RefreshCommand="{Binding ReloadDailyOutCommand}"
+                PagedSource="{Binding DailyOut}">
+              <tables:TaktDataTable.QueryFields>
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="72" />
+                    <ColumnDefinition Width="220" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{loc:TaktDynamicResource Key='ui.text.date.label'}" Style="{StaticResource TaktQueryLabelStyle}" />
+                  <CalendarDatePicker x:Name="dtpDailyDate2" Grid.Column="1" Date="{Binding DailyDate, Mode=TwoWay}" PlaceholderText="{loc:TaktDynamicResource Key='ui.text.selectdate.placeholder'}" HorizontalAlignment="Stretch" MinHeight="36" />
+                </Grid>
+              </tables:TaktDataTable.QueryFields>
+              <tables:TaktDataTable.ToolbarContent>
+                <Button x:Name="btnExportDailyOut" Command="{Binding ExportDailyOutCommand}" Style="{StaticResource ExportButtonStyle}" MinWidth="96" MinHeight="36" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.export.hint'}">
+                  <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <FontIcon Glyph="&#xEDE1;" FontSize="16" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:TaktDynamicResource Key='ui.text.export.label'}" />
+                  </StackPanel>
+                </Button>
+              </tables:TaktDataTable.ToolbarContent>
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.shippingdate.label'}" Binding="{Binding BizDate}" Width="*" MinWidth="100" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.shippingordernumber.label'}" Binding="{Binding InvoiceNo}" Width="*" MinWidth="120" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productnumber.label'}" Binding="{Binding PartNo}" Width="*" MinWidth="120" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productname.label'}" Binding="{Binding PartName}" Width="2*" MinWidth="160" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.serialnumber.label'}" Binding="{Binding SerialNo}" Width="2*" MinWidth="180" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.quantity.label'}" Binding="{Binding Qty}" Width="*" MinWidth="70" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.destination.label'}" Binding="{Binding Destination}" Width="*" MinWidth="100" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.officialcareer.label'}" Binding="{Binding Origin}" Width="*" MinWidth="100" />
+            </tables:TaktDataTable>
+          </tabs:TaktSelectorTab>
+        </tabs:TaktSelectorTabs>
+      </tabs:TaktSelectorTab>
+
+      <tabs:TaktSelectorTab x:Name="tbiSelector4" Header="{loc:TaktDynamicResource Key='ui.text.monthlyreport.title'}" Hint="{loc:TaktDynamicResource Key='ui.text.monthlyreport.hint'}">
+        <tabs:TaktSelectorTabs x:Name="tabSelector3">
+          <tabs:TaktSelectorTab x:Name="tbiSelector5" Header="{loc:TaktDynamicResource Key='ui.text.warehouse.title'}" Hint="{loc:TaktDynamicResource Key='ui.text.warehouse.hint'}">
+            <tables:TaktDataTable
+                Padding="8"
+                QueryCommand="{Binding QueryMonthlyInCommand}"
+                ResetCommand="{Binding ResetMonthlyInCommand}"
+                RefreshCommand="{Binding ReloadMonthlyInCommand}"
+                PagedSource="{Binding MonthlyIn}">
+              <tables:TaktDataTable.QueryFields>
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="72" />
+                    <ColumnDefinition Width="220" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{loc:TaktDynamicResource Key='ui.text.month.label'}" Style="{StaticResource TaktQueryLabelStyle}" />
+                  <CalendarDatePicker x:Name="dtpMonthDate" Grid.Column="1" Date="{Binding MonthDate, Mode=TwoWay}" PlaceholderText="{loc:TaktDynamicResource Key='ui.text.chooseanydaywithinthemonth.placeholder'}" HorizontalAlignment="Stretch" MinHeight="36" />
+                </Grid>
+              </tables:TaktDataTable.QueryFields>
+              <tables:TaktDataTable.ToolbarContent>
+                <Button x:Name="btnExportMonthlyIn" Command="{Binding ExportMonthlyInCommand}" Style="{StaticResource ExportButtonStyle}" MinWidth="96" MinHeight="36" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.export.hint'}">
+                  <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <FontIcon Glyph="&#xEDE1;" FontSize="16" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:TaktDynamicResource Key='ui.text.export.label'}" />
+                  </StackPanel>
+                </Button>
+              </tables:TaktDataTable.ToolbarContent>
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.storagedate.label'}" Binding="{Binding BizDate}" Width="*" MinWidth="100" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productnumber.label'}" Binding="{Binding PartNo}" Width="*" MinWidth="120" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productname.label'}" Binding="{Binding PartName}" Width="2*" MinWidth="160" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.serialnumber.label'}" Binding="{Binding SerialNo}" Width="2*" MinWidth="180" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.quantity.label'}" Binding="{Binding Qty}" Width="*" MinWidth="70" />
+            </tables:TaktDataTable>
+          </tabs:TaktSelectorTab>
+          <tabs:TaktSelectorTab x:Name="tbiSelector6" Header="{loc:TaktDynamicResource Key='ui.text.outofwarehouse.title'}" Hint="{loc:TaktDynamicResource Key='ui.text.outofwarehouse.hint'}">
+            <tables:TaktDataTable
+                Padding="8"
+                QueryCommand="{Binding QueryMonthlyOutCommand}"
+                ResetCommand="{Binding ResetMonthlyOutCommand}"
+                RefreshCommand="{Binding ReloadMonthlyOutCommand}"
+                PagedSource="{Binding MonthlyOut}">
+              <tables:TaktDataTable.QueryFields>
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="72" />
+                    <ColumnDefinition Width="220" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{loc:TaktDynamicResource Key='ui.text.month.label'}" Style="{StaticResource TaktQueryLabelStyle}" />
+                  <CalendarDatePicker x:Name="dtpMonthDate2" Grid.Column="1" Date="{Binding MonthDate, Mode=TwoWay}" PlaceholderText="{loc:TaktDynamicResource Key='ui.text.chooseanydaywithinthemonth.placeholder'}" HorizontalAlignment="Stretch" MinHeight="36" />
+                </Grid>
+              </tables:TaktDataTable.QueryFields>
+              <tables:TaktDataTable.ToolbarContent>
+                <Button x:Name="btnExportMonthlyOut" Command="{Binding ExportMonthlyOutCommand}" Style="{StaticResource ExportButtonStyle}" MinWidth="96" MinHeight="36" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.export.hint'}">
+                  <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <FontIcon Glyph="&#xEDE1;" FontSize="16" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:TaktDynamicResource Key='ui.text.export.label'}" />
+                  </StackPanel>
+                </Button>
+              </tables:TaktDataTable.ToolbarContent>
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.shippingdate.label'}" Binding="{Binding BizDate}" Width="*" MinWidth="100" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.shippingordernumber.label'}" Binding="{Binding InvoiceNo}" Width="*" MinWidth="120" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productnumber.label'}" Binding="{Binding PartNo}" Width="*" MinWidth="120" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.productname.label'}" Binding="{Binding PartName}" Width="2*" MinWidth="160" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.serialnumber.label'}" Binding="{Binding SerialNo}" Width="2*" MinWidth="180" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.quantity.label'}" Binding="{Binding Qty}" Width="*" MinWidth="70" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.destination.label'}" Binding="{Binding Destination}" Width="*" MinWidth="100" />
+              <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.officialcareer.label'}" Binding="{Binding Origin}" Width="*" MinWidth="100" />
+            </tables:TaktDataTable>
+          </tabs:TaktSelectorTab>
+        </tabs:TaktSelectorTabs>
+      </tabs:TaktSelectorTab>
+    </tabs:TaktSelectorTabs>
+  </Grid>
+</UserControl>

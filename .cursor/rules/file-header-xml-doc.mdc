@@ -31,7 +31,7 @@ alwaysApply: true
 ```xml
 <!-- ========================================
      项目名称：节拍·Takt.SerialScan
-     命名空间：Takt.Wpf.Views
+     命名空间：Takt.Scan.Views
      文件名称：TaktLoginWindow.xaml
      创建时间：2026-12-15
      创建人：Takt365(Cursor AI)

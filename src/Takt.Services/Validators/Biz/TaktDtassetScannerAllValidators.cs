@@ -27,7 +27,7 @@ public sealed class TaktDtassetScannerAllCreateValidator : AbstractValidator<Tak
     public TaktDtassetScannerAllCreateValidator()
     {
         RuleFor(x => x.InSerial)
-            .NotEmpty().WithMessage("ui.text.text1f03b2aa.required")
+            .NotEmpty().WithMessage("ui.text.inboundserialnocannotbeempty.required")
             .MaximumLength(50).WithMessage("ui.text.n508.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.warehousingserialnumbercontainsspeci.invalid");
         RuleFor(x => x.InDate)
@@ -114,7 +114,7 @@ public sealed class TaktDtassetScannerAllUpdateValidator : AbstractValidator<Tak
     public TaktDtassetScannerAllUpdateValidator()
     {
         RuleFor(x => x.InSerial)
-            .NotEmpty().WithMessage("ui.text.text1f03b2aa.required")
+            .NotEmpty().WithMessage("ui.text.inboundserialnocannotbeempty.required")
             .MaximumLength(50).WithMessage("ui.text.n508.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.warehousingserialnumbercontainsspeci.invalid");
         RuleFor(x => x.InDate)
@@ -188,8 +188,8 @@ public sealed class TaktDtassetScannerAllUpdateValidator : AbstractValidator<Tak
             .MaximumLength(20).WithMessage("ui.text.n420.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extendedcharacter4containsspecialcha.invalid");
         RuleFor(x => x.OriginalInSerial)
-            .NotEmpty().WithMessage("ui.text.text24831c6f.required")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text376615e9.invalid");
+            .NotEmpty().WithMessage("ui.text.originalinboundserialnocannotbeempty.required")
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.originalinboundserialnocontainsspecialch.invalid");
     }
 }
 
@@ -204,7 +204,7 @@ public sealed class TaktDtassetScannerAllImportValidator : AbstractValidator<Tak
     public TaktDtassetScannerAllImportValidator()
     {
         RuleFor(x => x.InSerial)
-            .NotEmpty().WithMessage("ui.text.text1f03b2aa.required")
+            .NotEmpty().WithMessage("ui.text.inboundserialnocannotbeempty.required")
             .MaximumLength(50).WithMessage("ui.text.n508.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.warehousingserialnumbercontainsspeci.invalid");
         RuleFor(x => x.InDate)

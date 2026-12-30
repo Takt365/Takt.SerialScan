@@ -27,11 +27,11 @@ public sealed class TaktDtassetInvLbCreateValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvLbCreateValidator()
     {
         RuleFor(x => x.Lb001)
-            .NotEmpty().WithMessage("ui.text.text6c2abd73.required")
+            .NotEmpty().WithMessage("ui.text.transportmodecodecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2020.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.transportationmethodcodecontainsspec.invalid");
         RuleFor(x => x.Lb002)
-            .NotEmpty().WithMessage("ui.text.text6ff507c.required")
+            .NotEmpty().WithMessage("ui.text.transportmodenamecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2021.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.transportationmethodnamecontainsspec.invalid");
     }
@@ -48,16 +48,16 @@ public sealed class TaktDtassetInvLbUpdateValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvLbUpdateValidator()
     {
         RuleFor(x => x.Lb001)
-            .NotEmpty().WithMessage("ui.text.text6c2abd73.required")
+            .NotEmpty().WithMessage("ui.text.transportmodecodecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2020.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.transportationmethodcodecontainsspec.invalid");
         RuleFor(x => x.Lb002)
-            .NotEmpty().WithMessage("ui.text.text6ff507c.required")
+            .NotEmpty().WithMessage("ui.text.transportmodenamecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2021.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.transportationmethodnamecontainsspec.invalid");
         RuleFor(x => x.OriginalLb001)
-            .NotEmpty().WithMessage("ui.text.text2b082490.required")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text5d4ec4e2.invalid");
+            .NotEmpty().WithMessage("ui.text.originalcodecannotbeempty.required")
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.originalcodecontainsspecialcharactersple.invalid");
     }
 }
 
@@ -72,11 +72,11 @@ public sealed class TaktDtassetInvLbImportValidator : AbstractValidator<TaktDtas
     public TaktDtassetInvLbImportValidator()
     {
         RuleFor(x => x.Lb001)
-            .NotEmpty().WithMessage("ui.text.text6c2abd73.required")
+            .NotEmpty().WithMessage("ui.text.transportmodecodecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2020.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.transportationmethodcodecontainsspec.invalid");
         RuleFor(x => x.Lb002)
-            .NotEmpty().WithMessage("ui.text.text6ff507c.required")
+            .NotEmpty().WithMessage("ui.text.transportmodenamecannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n2021.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.transportationmethodnamecontainsspec.invalid");
     }

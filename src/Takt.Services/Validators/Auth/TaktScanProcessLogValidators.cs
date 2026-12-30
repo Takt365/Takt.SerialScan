@@ -27,10 +27,10 @@ public sealed class TaktScanProcessLogCreateValidator : AbstractValidator<TaktSc
     public TaktScanProcessLogCreateValidator()
     {
         RuleFor(x => x.ExtField)
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text699d4768.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");
         RuleFor(x => x.Remark)
             .MaximumLength(500).WithMessage("ui.text.n500.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text6a66a379.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.ScanDirection)
             .MaximumLength(10).WithMessage("ui.text.n102.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.scandirectioncontainsspecialcharacte.invalid");
@@ -58,7 +58,7 @@ public sealed class TaktScanProcessLogCreateValidator : AbstractValidator<TaktSc
         RuleFor(x => x.SystemInfo)
             .MaximumLength(200).WithMessage("ui.text.n2004.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.systeminfocontainsspecialcharactersp.invalid");
-        RuleFor(x => x.OsUiLanguage)
+        RuleFor(x => x.OsUiCulture)
             .MaximumLength(20).WithMessage("ui.text.ui20.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.systemuilanguagecontainsspecialchara.invalid");
         RuleFor(x => x.CpuId)
@@ -87,10 +87,10 @@ public sealed class TaktScanProcessLogUpdateValidator : AbstractValidator<TaktSc
     public TaktScanProcessLogUpdateValidator()
     {
         RuleFor(x => x.ExtField)
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text699d4768.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");
         RuleFor(x => x.Remark)
             .MaximumLength(500).WithMessage("ui.text.n500.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text6a66a379.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.ScanDirection)
             .MaximumLength(10).WithMessage("ui.text.n102.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.scandirectioncontainsspecialcharacte.invalid");
@@ -118,7 +118,7 @@ public sealed class TaktScanProcessLogUpdateValidator : AbstractValidator<TaktSc
         RuleFor(x => x.SystemInfo)
             .MaximumLength(200).WithMessage("ui.text.n2004.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.systeminfocontainsspecialcharactersp.invalid");
-        RuleFor(x => x.OsUiLanguage)
+        RuleFor(x => x.OsUiCulture)
             .MaximumLength(20).WithMessage("ui.text.ui20.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.systemuilanguagecontainsspecialchara.invalid");
         RuleFor(x => x.CpuId)
@@ -149,10 +149,10 @@ public sealed class TaktScanProcessLogImportValidator : AbstractValidator<TaktSc
     public TaktScanProcessLogImportValidator()
     {
         RuleFor(x => x.ExtField)
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text699d4768.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");
         RuleFor(x => x.Remark)
             .MaximumLength(500).WithMessage("ui.text.n500.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text6a66a379.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.ScanDirection)
             .MaximumLength(10).WithMessage("ui.text.n102.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.scandirectioncontainsspecialcharacte.invalid");

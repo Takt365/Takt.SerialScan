@@ -50,7 +50,7 @@ public static class TaktServicesServiceCollectionExtensions
         services.AddSingleton<ITaktRbacService, TaktRbacService>();
         services.AddSingleton<TaktScanMenuService>();
         services.AddSingleton<ITaktScanMenuService>(sp => sp.GetRequiredService<TaktScanMenuService>());
-        services.AddSingleton<ITaktScanLanguageService, TaktScanLanguageService>();
+        services.AddSingleton<ITaktScanCultureService, TaktScanCultureService>();
         services.AddSingleton<ITaktScanTranslationService, TaktScanTranslationService>();
         services.AddSingleton<ITaktScanStockService, TaktScanStockService>();
         services.AddSingleton<ITaktSerialReportService, TaktSerialReportService>();

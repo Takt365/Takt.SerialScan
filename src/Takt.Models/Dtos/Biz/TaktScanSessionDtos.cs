@@ -22,6 +22,15 @@ namespace Takt.Models.Dtos.Biz;
 public sealed class TaktScanSessionDto
 {
     /// <summary>
+    /// 主键 Id。
+    /// </summary>
+    /// <remarks>
+    /// 列表主键。
+    /// </remarks>
+    public long Id { get; set; } = 0;
+
+
+    /// <summary>
     /// 本次会话内的扫描序号，从 1 递增。
     /// </summary>
     public int SeqNo { get; init; }

@@ -18,6 +18,15 @@ namespace Takt.Models.Dtos.Biz;
 public sealed class TaktSerialReportDto
 {
     /// <summary>
+    /// 主键 Id。
+    /// </summary>
+    /// <remarks>
+    /// 列表主键。
+    /// </remarks>
+    public long Id { get; set; } = 0;
+
+
+    /// <summary>
     /// 业务日期（入库日或出货日）yyyyMMdd。
     /// </summary>
     public string BizDate { get; set; } = string.Empty;

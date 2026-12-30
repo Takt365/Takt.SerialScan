@@ -220,7 +220,7 @@ public sealed class TaktDtassetInvXbService : ITaktDtassetInvXbService
         var suffix = (serialSuffix ?? string.Empty).Trim();
         var original = (originalOrigin ?? string.Empty).Trim();
         if (TaktStringHelper.IsNullOrWhiteSpace(key) || TaktStringHelper.IsNullOrWhiteSpace(suffix))
-            return (false, "ui.text.thelasttwodigitsofcareerdirectionandprode4a990.message");
+            return (false, "ui.text.thelasttwodigitsofshippingdestinationand.message");
         try
         {
             if (TaktStringHelper.IsNullOrWhiteSpace(original))
@@ -231,7 +231,7 @@ public sealed class TaktDtassetInvXbService : ITaktDtassetInvXbService
                 return (true, "ui.text.themodelhasbeenadded.message");
             }
             if (!string.Equals(original, key, StringComparison.Ordinal))
-                return (false, "ui.text.theofficialpositioncannotbechangedduringe2adaa.message");
+                return (false, "ui.text.shippingdestinationcannotbechangedduring.message");
             var rows = _dtassetInvXbRepository.UpdateAsync(x => x.Xb001 == original, x => new TaktDtassetInvXb { Xb002 = suffix }).GetAwaiter().GetResult();
             if (rows <= 0)
                 return (false, "ui.text.themodeltobemodifiedwasnotfound.message");

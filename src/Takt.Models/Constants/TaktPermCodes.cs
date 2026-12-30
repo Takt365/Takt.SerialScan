@@ -92,7 +92,7 @@ public static class TaktPermCodes
     public const string MenuCodeHome = "MENU_SCAN_HOME";
 
     /// <summary>
-    /// 菜单-主页。
+    /// 主页。
     /// </summary>
     /// <remarks>
     /// 值为 menu:scan:home:list。
@@ -100,7 +100,7 @@ public static class TaktPermCodes
     public const string MenuHome = "menu:scan:home:list";
 
     /// <summary>
-    /// 菜单-系统设置。
+    /// 系统设置。
     /// </summary>
     /// <remarks>
     /// 值为 dir:scan:settings:list。
@@ -109,7 +109,7 @@ public static class TaktPermCodes
     public const string MenuSettings = "dir:scan:settings:list";
 
     /// <summary>
-    /// 菜单-系统参数。
+    /// 系统参数。
     /// </summary>
     /// <remarks>
     /// 值为 menu:scan:params:list。
@@ -117,7 +117,7 @@ public static class TaktPermCodes
     public const string MenuParams = "menu:scan:params:list";
 
     /// <summary>
-    /// 菜单-密码管理。
+    /// 密码管理。
     /// </summary>
     /// <remarks>
     /// 值为 menu:scan:passwords:list。
@@ -149,7 +149,7 @@ public static class TaktPermCodes
     public const string ActionPasswordsMail = "btn:scan:passwords:mail";
 
     /// <summary>
-    /// 菜单-系统信息。
+    /// 系统信息。
     /// </summary>
     /// <remarks>
     /// 值为 menu:scan:system:list。
@@ -158,37 +158,37 @@ public static class TaktPermCodes
     public const string MenuSystem = "menu:scan:system:list";
 
     /// <summary>
-    /// 菜单-系统日志。
+    /// 系统日志。
     /// </summary>
     public const string MenuLog = "dir:scan:log:list";
 
     /// <summary>
-    /// 菜单-操作日志。
+    /// 操作日志。
     /// </summary>
     public const string MenuLogOper = "menu:scan:logoper:list";
 
     /// <summary>
-    /// 菜单-处理日志。
+    /// 处理日志。
     /// </summary>
     public const string MenuLogProcess = "menu:scan:logprocess:list";
 
     /// <summary>
-    /// 菜单-运行日志。
+    /// 运行日志。
     /// </summary>
     public const string MenuLogRun = "menu:scan:logrun:list";
 
     /// <summary>
-    /// 菜单-扫描入库。
+    /// 扫描入库。
     /// </summary>
     public const string MenuScanIn = "menu:scan:in:list";
 
     /// <summary>
-    /// 菜单-扫描出库。
+    /// 扫描出库。
     /// </summary>
     public const string MenuScanOut = "menu:scan:out:list";
 
     /// <summary>
-    /// 菜单-基础数据。
+    /// 基础数据。
     /// </summary>
     /// <remarks>
     /// 值为 dir:scan:master:list。
@@ -197,22 +197,22 @@ public static class TaktPermCodes
     public const string MenuMaster = "dir:scan:master:list";
 
     /// <summary>
-    /// 菜单-物料信息。
+    /// 物料信息。
     /// </summary>
     public const string MenuMaterial = "menu:scan:material:list";
 
     /// <summary>
-    /// 菜单-仕向信息。
+    /// 仕向信息。
     /// </summary>
     public const string MenuModel = "menu:scan:model:list";
 
     /// <summary>
-    /// 菜单-运输方式。
+    /// 运输方式。
     /// </summary>
     public const string MenuDest = "menu:scan:dest:list";
 
     /// <summary>
-    /// 菜单-序号处理。
+    /// 序号处理。
     /// </summary>
     /// <remarks>
     /// 值为 dir:scan:process:list。
@@ -221,17 +221,17 @@ public static class TaktPermCodes
     public const string MenuProcess = "dir:scan:process:list";
 
     /// <summary>
-    /// 菜单-入库处理。
+    /// 入库处理。
     /// </summary>
     public const string MenuProcessIn = "menu:scan:processin:list";
 
     /// <summary>
-    /// 菜单-出库处理。
+    /// 出库处理。
     /// </summary>
     public const string MenuProcessOut = "menu:scan:processout:list";
 
     /// <summary>
-    /// 菜单-报表查询。
+    /// 报表查询。
     /// </summary>
     /// <remarks>
     /// 值为 dir:scan:report:list。
@@ -240,62 +240,62 @@ public static class TaktPermCodes
     public const string MenuReport = "dir:scan:report:list";
 
     /// <summary>
-    /// 菜单-日报。
+    /// 日报。
     /// </summary>
     public const string MenuReportDaily = "dir:scan:reportdaily:list";
 
     /// <summary>
-    /// 菜单-日报入库。
+    /// 日报入库。
     /// </summary>
     public const string MenuReportDailyIn = "menu:scan:reportdailyin:list";
 
     /// <summary>
-    /// 菜单-日报出库。
+    /// 日报出库。
     /// </summary>
     public const string MenuReportDailyOut = "menu:scan:reportdailyout:list";
 
     /// <summary>
-    /// 菜单-月报。
+    /// 月报。
     /// </summary>
     public const string MenuReportMonthly = "dir:scan:reportmonthly:list";
 
     /// <summary>
-    /// 菜单-月报入库。
+    /// 月报入库。
     /// </summary>
     public const string MenuReportMonthlyIn = "menu:scan:reportmonthlyin:list";
 
     /// <summary>
-    /// 菜单-月报出库。
+    /// 月报出库。
     /// </summary>
     public const string MenuReportMonthlyOut = "menu:scan:reportmonthlyout:list";
 
     /// <summary>
-    /// 菜单-身份认证。
+    /// 身份认证。
     /// </summary>
     public const string MenuPerm = "dir:scan:perm:list";
 
     /// <summary>
-    /// 菜单-系统用户。
+    /// 系统用户。
     /// </summary>
     public const string MenuUser = "menu:scan:user:list";
 
     /// <summary>
-    /// 菜单-系统菜单。
+    /// 系统菜单。
     /// </summary>
     public const string MenuCatalog = "menu:scan:menu:list";
 
     /// <summary>
-    /// 菜单-系统角色。
+    /// 系统角色。
     /// </summary>
     public const string MenuRole = "menu:scan:role:list";
 
     /// <summary>
-    /// 菜单-用户角色。
+    /// 用户角色。
     /// </summary>
     public const string MenuUserRole = "menu:scan:userrole:list";
 
     /// <summary>
-    /// 菜单-角色菜单。
+    /// 角色菜单。
     /// </summary>
     public const string MenuRoleMenu = "menu:scan:rolemenu:list";
 
@@ -305,7 +305,7 @@ public static class TaktPermCodes
     public const string MenuCodeLocale = "DIR_SCAN_LOCALE";
 
     /// <summary>
-    /// 菜单-本地化。
+    /// 本地化。
     /// </summary>
     /// <remarks>
     /// 值为 dir:scan:locale:list。
@@ -314,32 +314,32 @@ public static class TaktPermCodes
     public const string MenuLocale = "dir:scan:locale:list";
 
     /// <summary>
-    /// 菜单-本地化语言。
+    /// 本地化语言。
     /// </summary>
-    public const string MenuLanguage = "menu:scan:language:list";
+    public const string MenuCulture = "menu:scan:culture:list";
 
     /// <summary>
-    /// 菜单-本地化翻译。
+    /// 本地化翻译。
     /// </summary>
     public const string MenuTranslation = "menu:scan:translation:list";
 
     /// <summary>
-    /// 菜单-系统帮助。
+    /// 系统帮助。
     /// </summary>
     public const string MenuHelp = "dir:scan:help:list";
 
     /// <summary>
-    /// 菜单-查看文档。
+    /// 查看文档。
     /// </summary>
     public const string MenuHelpDoc = "menu:scan:helpdoc:list";
 
     /// <summary>
-    /// 菜单-查看许可。
+    /// 查看许可。
     /// </summary>
     public const string MenuHelpLicense = "menu:scan:helplicense:list";
 
     /// <summary>
-    /// 菜单-关于序号扫描。
+    /// 关于序号扫描。
     /// </summary>
     public const string MenuHelpAbout = "menu:scan:helpabout:list";
 
@@ -832,37 +832,37 @@ public static class TaktPermCodes
     /// <summary>
     /// 本地化语言查询。
     /// </summary>
-    public const string ActionLanguageQuery = "btn:scan:language:query";
+    public const string ActionCultureQuery = "btn:scan:culture:query";
 
     /// <summary>
     /// 本地化语言刷新。
     /// </summary>
-    public const string ActionLanguageReload = "btn:scan:language:reload";
+    public const string ActionCultureReload = "btn:scan:culture:reload";
 
     /// <summary>
     /// 本地化语言新增。
     /// </summary>
-    public const string ActionLanguageCreate = "btn:scan:language:create";
+    public const string ActionCultureCreate = "btn:scan:culture:create";
 
     /// <summary>
     /// 本地化语言更新。
     /// </summary>
-    public const string ActionLanguageUpdate = "btn:scan:language:update";
+    public const string ActionCultureUpdate = "btn:scan:culture:update";
 
     /// <summary>
     /// 本地化语言删除。
     /// </summary>
-    public const string ActionLanguageDelete = "btn:scan:language:delete";
+    public const string ActionCultureDelete = "btn:scan:culture:delete";
 
     /// <summary>
     /// 本地化语言导入。
     /// </summary>
-    public const string ActionLanguageImport = "btn:scan:language:import";
+    public const string ActionCultureImport = "btn:scan:culture:import";
 
     /// <summary>
     /// 本地化语言导出。
     /// </summary>
-    public const string ActionLanguageExport = "btn:scan:language:export";
+    public const string ActionCultureExport = "btn:scan:culture:export";
 
     /// <summary>
     /// 本地化翻译查询。
@@ -962,7 +962,7 @@ public static class TaktPermCodes
     /// <summary>
     /// 本地化语言重置。
     /// </summary>
-    public const string ActionLanguageReset = "btn:scan:language:reset";
+    public const string ActionCultureReset = "btn:scan:culture:reset";
 
     /// <summary>
     /// 本地化翻译重置。
@@ -1024,7 +1024,7 @@ public static class TaktPermCodes
         "Role" => MenuRole,
         "UserRole" => MenuUserRole,
         "RoleMenu" => MenuRoleMenu,
-        "Language" => MenuLocale,
+        "Culture" => MenuLocale,
         "Translation" => MenuTranslation,
         "Help" => MenuHelp,
         "HelpView" => MenuHelpDoc,

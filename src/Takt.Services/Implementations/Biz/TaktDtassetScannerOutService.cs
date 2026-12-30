@@ -129,7 +129,7 @@ public sealed class TaktDtassetScannerOutService : ITaktDtassetScannerOutService
         var originalOuts004 = TaktStringHelper.IsNullOrWhiteSpace(dto.OriginalOuts004) ? dto.Outs004 : dto.OriginalOuts004;
         var originalOuts006 = TaktStringHelper.IsNullOrWhiteSpace(dto.OriginalOuts006) ? dto.Outs006 : dto.OriginalOuts006;
         var entity = await _dtassetScannerOutRepository.FirstAsync(x => x.Outs004 == originalOuts004 && x.Outs006 == originalOuts006).ConfigureAwait(false)
-            ?? throw new InvalidOperationException("ui.text.text3cc4645e.message");
+            ?? throw new InvalidOperationException("ui.text.recorddoesnotexist.message");
         dto.Adapt(entity);
         await _dtassetScannerOutRepository.DeletePhysicallyAsync(x => x.Outs004 == originalOuts004 && x.Outs006 == originalOuts006).ConfigureAwait(false);
         entity = await _dtassetScannerOutRepository.CreateAsync(entity).ConfigureAwait(false);
