@@ -13,7 +13,7 @@ Scan finished-goods serial numbers into the database, with separate **inbound** 
 Windows 10.0.17763 or later · WinUI 3 · Self-contained · .NET 8 / 9 / 10
 
 > [!NOTE]
-> Project **Takt.SerialScan** · Version **0.1.0.0** · Developer **Takt365**.
+> Project **Takt.SerialScan** · Version **0.1.0.1** · Developer **Takt365**.
 > The repo commits only `appsettings.example.json` and `SerialScanMail.example.xml`. Do not commit a real connection string or mail password.
 
 <p align="center">
@@ -266,7 +266,7 @@ Refresh screenshots:
 | Project | Takt.SerialScan |
 | Product | Serial Scan |
 | Developer | Takt365 |
-| Version | 0.1.0.0 |
+| Version | 0.1.0.1 |
 | License | Proprietary software. Copying, modification, distribution, or other use without authorization is not allowed. |
 | Copyright | Copyright (c) 2025-2026 Takt Technology Co., Ltd. All rights reserved. |
 

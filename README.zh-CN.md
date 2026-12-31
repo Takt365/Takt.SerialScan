@@ -13,7 +13,7 @@
 Windows 10.0.17763 或更高 · WinUI 3 · 自包含发布 · 同时支持 .NET 8 / 9 / 10
 
 > [!NOTE]
-> 工程 **Takt.SerialScan** · 版本 **0.1.0.0** · 开发者 **Takt365**。
+> 工程 **Takt.SerialScan** · 版本 **0.1.0.1** · 开发者 **Takt365**。
 > 仓库只提交 `appsettings.example.json` 与 `SerialScanMail.example.xml`。不要提交真实连接串或邮件密码。
 
 <p align="center">
@@ -266,7 +266,7 @@ win-x86_64 安装程序按本机位数安装 win-x86 或 win-x64 程序。GitHub
 | 项目名称 | Takt.SerialScan |
 | 产品名称 | 序号扫描 |
 | 开发者 | Takt365 |
-| 版本号 | 0.1.0.0 |
+| 版本号 | 0.1.0.1 |
 | 许可 | 专有软件。未经授权不得复制、修改、分发或用于其他用途。 |
 | 版权 | Copyright (c) 2025-2026 节拍科技有限公司。保留所有权利。 |
 
