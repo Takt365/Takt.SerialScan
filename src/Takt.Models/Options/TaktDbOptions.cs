@@ -23,7 +23,7 @@ namespace Takt.Models.Options;
 /// 连接串来源为 <c>ConnectionStrings</c> 下与 <c>Database:DbType</c> 同名的键。
 /// 连接串 Password 为 Windows DPAPI（CurrentUser）Base64 密文，加载时解密。
 /// 默认 DbType 为 SqlServer，目标库与 SerialTxt 相同：LeanSerial。
-/// CodeFirst 仅建 Takt_Wpf_SerialScan_OperLog、Takt_Wpf_SerialScan_ProcessLog；DTASSET_* 只读写。
+/// CodeFirst 仅建 Takt_Wpf_SerialScan_OperLog、Takt_Wpf_SerialScan_VerifyLog；DTASSET_* 只读写。
 /// </remarks>
 public sealed class TaktDbOptions
 {
@@ -106,7 +106,7 @@ public sealed class TaktDbOptions
     /// </summary>
     /// <remarks>
     /// 对应配置键：Database:InitDb。默认 false。
-    /// true 时由 <c>ITaktDbContext.InitDb</c> 创建/补齐 ScanOperLog 与 ScanProcessLog。
+    /// true 时由 <c>ITaktDbContext.InitDb</c> 创建/补齐 ScanOperLog 与 ScanVerifyLog。
     /// </remarks>
     public bool InitDb { get; set; }
 

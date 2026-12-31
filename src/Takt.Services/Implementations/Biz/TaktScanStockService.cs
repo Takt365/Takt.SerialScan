@@ -38,12 +38,11 @@ public sealed class TaktScanStockService : ITaktScanStockService
     private readonly ITaktMailClient _mailClient;
     private readonly ITaktRbacService _rbac;
     private readonly TaktDbOptions _dbOptions;
-    private readonly ITaktDbContext _dbContext;
     private readonly ITaktRepository<TaktDtassetInvXb> _invXbRepository;
     private readonly ITaktRepository<TaktDtassetInvLb> _invLbRepository;
     private readonly ITaktRepository<TaktDtassetInvMb> _invMbRepository;
     private readonly ITaktRepository<TaktDtassetScannerAll> _scannerAllRepository;
-    private readonly ITaktRepository<TaktScanProcessLog> _processLogRepository;
+    private readonly ITaktRepository<TaktScanVerifyLog> _verifyLogRepository;
 
     /// <summary>
     /// 构造扫描出入库服务。
@@ -60,9 +59,6 @@ public sealed class TaktScanStockService : ITaktScanStockService
     /// <param name="dbOptions">
     /// 数据库配置，含 Database:DbType。
     /// </param>
-    /// <param name="dbContext">
-    /// 全局唯一数据上下文。
-    /// </param>
     /// <param name="invXbRepository">
     /// 仕向地仓储。
     /// </param>
@@ -75,31 +71,29 @@ public sealed class TaktScanStockService : ITaktScanStockService
     /// <param name="scannerAllRepository">
     /// 扫描记录仓储。
     /// </param>
-    /// <param name="processLogRepository">
-    /// 处理日志仓储。
+    /// <param name="verifyLogRepository">
+    /// 验证日志仓储。
     /// </param>
     public TaktScanStockService(
         ITaktHostInfoService hostInfoService,
         ITaktMailClient mailClient,
         ITaktRbacService rbac,
         TaktDbOptions dbOptions,
-        ITaktDbContext dbContext,
         ITaktRepository<TaktDtassetInvXb> invXbRepository,
         ITaktRepository<TaktDtassetInvLb> invLbRepository,
         ITaktRepository<TaktDtassetInvMb> invMbRepository,
         ITaktRepository<TaktDtassetScannerAll> scannerAllRepository,
-        ITaktRepository<TaktScanProcessLog> processLogRepository)
+        ITaktRepository<TaktScanVerifyLog> verifyLogRepository)
     {
         _hostInfoService = hostInfoService ?? throw new ArgumentNullException(nameof(hostInfoService));
         _mailClient = mailClient ?? throw new ArgumentNullException(nameof(mailClient));
         _rbac = rbac ?? throw new ArgumentNullException(nameof(rbac));
         _dbOptions = dbOptions ?? throw new ArgumentNullException(nameof(dbOptions));
-        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
         _invXbRepository = invXbRepository ?? throw new ArgumentNullException(nameof(invXbRepository));
         _invLbRepository = invLbRepository ?? throw new ArgumentNullException(nameof(invLbRepository));
         _invMbRepository = invMbRepository ?? throw new ArgumentNullException(nameof(invMbRepository));
         _scannerAllRepository = scannerAllRepository ?? throw new ArgumentNullException(nameof(scannerAllRepository));
-        _processLogRepository = processLogRepository ?? throw new ArgumentNullException(nameof(processLogRepository));
+        _verifyLogRepository = verifyLogRepository ?? throw new ArgumentNullException(nameof(verifyLogRepository));
     }
 
     /// <summary>
@@ -205,8 +199,6 @@ public sealed class TaktScanStockService : ITaktScanStockService
 
         try
         {
-            _dbContext.EnsureAppTables();
-
             if (TaktStringHelper.GetLength(sn) < TaktSerialQtyParser.MinSerialLength)
             {
                 var msg = FormatLockMessage("ui.text.thebarcodeisinvalidnotlongenoughpleaseunlockit.invalid", sn);
@@ -318,8 +310,6 @@ public sealed class TaktScanStockService : ITaktScanStockService
 
         try
         {
-            _dbContext.EnsureAppTables();
-
             if (TaktStringHelper.GetLength(sn) < TaktSerialQtyParser.MinSerialLength
                 || string.Equals(origin, "ui.text.officialposition.label", StringComparison.Ordinal)
                 || TaktStringHelper.IsNullOrWhiteSpace(destCode)
@@ -452,9 +442,8 @@ public sealed class TaktScanStockService : ITaktScanStockService
 
         try
         {
-            _dbContext.EnsureAppTables();
             var now = DateTime.Now;
-            var row = _processLogRepository.GetListAsync(
+            var row = _verifyLogRepository.GetListAsync(
                 x => x.IsDeleted == 0
                      && x.UnlockUsedAt == null
                      && x.UnlockPassword == pwd
@@ -471,7 +460,7 @@ public sealed class TaktScanStockService : ITaktScanStockService
             row.UpdatedBy = TaktActor.Current;
             row.UpdatedIpAddr = host.PrimaryIpv4;
             row.UpdatedAt = now;
-            _processLogRepository.UpdateAsync(row).GetAwaiter().GetResult();
+            _verifyLogRepository.UpdateAsync(row).GetAwaiter().GetResult();
 
             return TaktScanStockResult.Ok("ui.text.unlockedpleasecontinuescanning.message", 0);
         }
@@ -483,7 +472,7 @@ public sealed class TaktScanStockService : ITaktScanStockService
     }
 
     /// <summary>
-    /// 写入处理日志：生成解锁密码、按发送权限下发邮件、记录解密状态与过期时间。
+    /// 写入验证日志：生成解锁密码、按发送权限下发邮件、记录解密状态与过期时间。
     /// </summary>
     /// <remarks>
     /// direction：In=入库，Out=出库。
@@ -543,7 +532,7 @@ public sealed class TaktScanStockService : ITaktScanStockService
         var mailStatus = TaktStringHelper.IsNullOrEmpty(mailFail) ? "Ok" : mailFail;
         try
         {
-            _processLogRepository.CreateAsync(new TaktScanProcessLog
+            _verifyLogRepository.CreateAsync(new TaktScanVerifyLog
             {
                 ScanDirection = direction,
                 ErrorCode = errorCode,
@@ -567,7 +556,7 @@ public sealed class TaktScanStockService : ITaktScanStockService
         }
         catch (Exception ex)
         {
-            Log.Warning(ex, "写入 Takt_Wpf_SerialScan_ProcessLog 失败 Serial={Serial} Code={Code}", serial, errorCode);
+            Log.Warning(ex, "写入 Takt_Wpf_SerialScan_VerifyLog 失败 Serial={Serial} Code={Code}", serial, errorCode);
         }
 
         if (TaktStringHelper.IsNullOrEmpty(mailFail))

@@ -6,7 +6,7 @@
   <img src="src/Takt.Scan/Assets/takt-scan.png" alt="Serial Scan" width="96" />
 </p>
 
-<p align="center"><strong>Calculate takt · Balance the line · Stabilize production</strong></p>
+<p align="center"><strong>Takt · Balance · Stability</strong></p>
 
 Scan finished-goods serial numbers into the database, with separate **inbound** and **outbound** flows.
 

@@ -295,7 +295,7 @@ public sealed class TaktHostInfo
     }
 
     /// <summary>
-    /// 当前激活网卡 MAC（WMI IPEnabled 首项；扫描写入 INHMAC/OUTHMAC / ScanProcessLog.MacAddr）。
+    /// 当前激活网卡 MAC（WMI IPEnabled 首项；扫描写入 INHMAC/OUTHMAC / ScanVerifyLog.MacAddr）。
     /// </summary>
     public string MacAddress { get; init; } = string.Empty;
 

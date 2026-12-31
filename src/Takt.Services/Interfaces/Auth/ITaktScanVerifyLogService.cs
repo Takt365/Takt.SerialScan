@@ -1,10 +1,10 @@
 // ========================================
 // 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Services.Interfaces.Auth
-// 文件名称：ITaktScanProcessLogService.cs
+// 文件名称：ITaktScanVerifyLogService.cs
 // 创建时间：2026-12-23
 // 创建人：Takt365(Cursor AI)
-// 功能描述：处理日志 服务接口。
+// 功能描述：验证日志 服务接口。
 //
 // 版权信息：Copyright (c) 2026 Takt All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
@@ -17,15 +17,15 @@ using Takt.Models.Common;
 namespace Takt.Services.Interfaces.Auth;
 
 /// <summary>
-/// 处理日志 服务。
+/// 验证日志 服务。
 /// </summary>
 /// <remarks>
-/// 对应 TaktScanProcessLogDtos。查询、新增、更新、导入、导出均使用该文件中的传输对象。
+/// 对应 TaktScanVerifyLogDtos。查询、新增、更新、导入、导出均使用该文件中的传输对象。
 /// </remarks>
-public interface ITaktScanProcessLogService
+public interface ITaktScanVerifyLogService
 {
     /// <summary>
-    /// 分页查询处理日志。
+    /// 分页查询验证日志。
     /// </summary>
     /// <param name="query">
     /// 查询条件。日期条件使用 Start、End 后缀。
@@ -33,10 +33,10 @@ public interface ITaktScanProcessLogService
     /// <returns>
     /// 分页结果。
     /// </returns>
-    Task<TaktPagedResult<TaktScanProcessLogDto>> GetScanProcessLogListAsync(TaktScanProcessLogQueryDto? query);
+    Task<TaktPagedResult<TaktScanVerifyLogDto>> GetScanVerifyLogListAsync(TaktScanVerifyLogQueryDto? query);
 
     /// <summary>
-    /// 读取一条处理日志。
+    /// 读取一条验证日志。
     /// </summary>
     /// <param name="id">
     /// 主键 Id。
@@ -44,10 +44,10 @@ public interface ITaktScanProcessLogService
     /// <returns>
     /// 找到的行；没有时为 null。
     /// </returns>
-    Task<TaktScanProcessLogDto?> GetScanProcessLogByIdAsync(long id);
+    Task<TaktScanVerifyLogDto?> GetScanVerifyLogByIdAsync(long id);
 
     /// <summary>
-    /// 新增处理日志。
+    /// 新增验证日志。
     /// </summary>
     /// <param name="dto">
     /// 新增传输对象。
@@ -55,10 +55,10 @@ public interface ITaktScanProcessLogService
     /// <returns>
     /// 新增后的行。
     /// </returns>
-    Task<TaktScanProcessLogDto> CreateScanProcessLogAsync(TaktScanProcessLogCreateDto dto);
+    Task<TaktScanVerifyLogDto> CreateScanVerifyLogAsync(TaktScanVerifyLogCreateDto dto);
 
     /// <summary>
-    /// 更新处理日志。
+    /// 更新验证日志。
     /// </summary>
     /// <param name="dto">
     /// 更新传输对象。
@@ -66,15 +66,15 @@ public interface ITaktScanProcessLogService
     /// <returns>
     /// 更新后的行。
     /// </returns>
-    Task<TaktScanProcessLogDto> UpdateScanProcessLogAsync(TaktScanProcessLogUpdateDto dto);
+    Task<TaktScanVerifyLogDto> UpdateScanVerifyLogAsync(TaktScanVerifyLogUpdateDto dto);
 
     /// <summary>
-    /// 删除处理日志。
+    /// 删除验证日志。
     /// </summary>
     /// <param name="id">
     /// 主键 Id。
     /// </param>
-    Task DeleteScanProcessLogAsync(long id);
+    Task DeleteScanVerifyLogAsync(long id);
 
     /// <summary>
     /// 下载导入模板。
@@ -88,7 +88,7 @@ public interface ITaktScanProcessLogService
     /// <returns>
     /// 文件名与文件内容。
     /// </returns>
-    Task<(string fileName, byte[] content)> GetScanProcessLogTemplateAsync(string? sheetName = null, string? fileName = null);
+    Task<(string fileName, byte[] content)> GetScanVerifyLogTemplateAsync(string? sheetName = null, string? fileName = null);
 
     /// <summary>
     /// 从 Excel 导入。
@@ -102,7 +102,7 @@ public interface ITaktScanProcessLogService
     /// <returns>
     /// 成功数、失败数与错误说明。
     /// </returns>
-    Task<(int success, int fail, List<string> errors)> ImportScanProcessLogAsync(Stream fileStream, string? sheetName = null);
+    Task<(int success, int fail, List<string> errors)> ImportScanVerifyLogAsync(Stream fileStream, string? sheetName = null);
 
     /// <summary>
     /// 导出 Excel。
@@ -119,5 +119,5 @@ public interface ITaktScanProcessLogService
     /// <returns>
     /// 文件名与文件内容。
     /// </returns>
-    Task<(string fileName, byte[] fileContent)> ExportScanProcessLogAsync(TaktScanProcessLogQueryDto? query = null, string? sheetName = null, string? fileName = null);
+    Task<(string fileName, byte[] fileContent)> ExportScanVerifyLogAsync(TaktScanVerifyLogQueryDto? query = null, string? sheetName = null, string? fileName = null);
 }

@@ -11,7 +11,9 @@
 // ========================================
 
 using OfficeOpenXml;
+using System.Text.RegularExpressions;
 using Serilog;
+using Takt.Models.Common;
 
 namespace Takt.Models.Helpers;
 
@@ -105,7 +107,7 @@ public sealed class TaktTabularFileHelper
             rows.Add(values);
         }
 
-        return await ImportRowsAsync(expected, headers, rows, "导入", localize, upsert);
+        return await ImportRowsAsync(expected, headers, rows, localize, upsert);
     }
 
     /// <summary>
@@ -124,6 +126,57 @@ public sealed class TaktTabularFileHelper
         => index < row.Length ? (row[index] ?? string.Empty).Trim() : string.Empty;
 
     /// <summary>
+    /// 导入汇总模板键。
+    /// </summary>
+    /// <remarks>
+    /// 占位符依次为 total、inserted、updated、errors。
+    /// </remarks>
+    private const string ImportSummaryKey = "ui.text.dialogimportsummary.message";
+
+    /// <summary>
+    /// 从导入结果中取回汇总数字与错误明细。
+    /// </summary>
+    /// <param name="message">
+    /// ReadExcelAsync 返回的结果文本。
+    /// </param>
+    /// <param name="inserted">
+    /// 新增行数。
+    /// </param>
+    /// <param name="updated">
+    /// 更新行数。
+    /// </param>
+    /// <param name="errors">
+    /// 错误行数。
+    /// </param>
+    /// <param name="errorLines">
+    /// 错误明细。
+    /// </param>
+    /// <returns>
+    /// 结果文本是导入汇总时为 true；表头不符等未进入逐行导入的情况为 false。
+    /// </returns>
+    public static bool TryParseImportResult(string? message, out int inserted, out int updated, out int errors, out List<string> errorLines)
+    {
+        inserted = 0;
+        updated = 0;
+        errors = 0;
+        errorLines = [];
+        if (string.IsNullOrWhiteSpace(message))
+            return false;
+
+        var lines = message.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+        var pattern = Regex.Replace(Regex.Escape(TaktUiRuntime.T(ImportSummaryKey)), @"\\\{(\w+)}", "(?<$1>\\d+)");
+        var match = Regex.Match(lines[0], "^" + pattern + "$");
+        if (!match.Success)
+            return false;
+
+        inserted = int.Parse(match.Groups["inserted"].Value);
+        updated = int.Parse(match.Groups["updated"].Value);
+        errors = int.Parse(match.Groups["errors"].Value);
+        errorLines = lines.Skip(1).ToList();
+        return true;
+    }
+
+    /// <summary>
     /// 校验表头后按行写入数据库。
     /// </summary>
     /// <param name="expected">
@@ -134,9 +187,6 @@ public sealed class TaktTabularFileHelper
     /// </param>
     /// <param name="rows">
     /// 数据行。
-    /// </param>
-    /// <param name="actionName">
-    /// 导入或上传。
     /// </param>
     /// <param name="localize">
     /// 表头当前语言翻译。
@@ -151,7 +201,6 @@ public sealed class TaktTabularFileHelper
         string[] expected,
         IReadOnlyList<string> headers,
         IReadOnlyList<string[]> rows,
-        string actionName,
         Func<string, string>? localize,
         Func<string[], Task<(bool Success, string Message)>> upsert)
     {
@@ -159,11 +208,11 @@ public sealed class TaktTabularFileHelper
             || expected.Where((name, index) => !MatchesHeader(headers[index], name, localize)).Any())
         {
             var shown = localize is null ? expected : expected.Select(localize).ToArray();
-            return (false, actionName + "失败：表头必须是 " + string.Join("、", shown) + "。");
+            return (false, "ui.text.importfileheaderisincorrectexpected.invalid" + string.Join("、", shown));
         }
 
         if (rows.Count == 0)
-            return (false, actionName + "失败：没有数据行。");
+            return (false, "ui.text.excel.message");
 
         try
         {
@@ -178,7 +227,7 @@ public sealed class TaktTabularFileHelper
                     var result = await upsert(rows[i]);
                     if (!result.Success)
                         throw new InvalidOperationException(result.Message);
-                    if (result.Message.Contains("新增", StringComparison.Ordinal))
+                    if (result.Message.EndsWith("hasbeenadded.message", StringComparison.Ordinal))
                         inserted++;
                     else
                         updated++;
@@ -187,11 +236,16 @@ public sealed class TaktTabularFileHelper
                 {
                     errors++;
                     if (errorLines.Count < 20)
-                        errorLines.Add("第 " + (i + 2) + " 行：" + ex.Message);
+                        errorLines.Add(TaktUiRuntime.Fill("ui.text.importrowerror.fragment", ("row", (i + 2).ToString())) + ex.Message.ReplaceLineEndings(" "));
                 }
             }
 
-            var message = actionName + "完成：共有 " + rows.Count + " 记录，新增 " + inserted + " 记录，更新 " + updated + " 记录，错误 " + errors + " 记录。";
+            var message = TaktUiRuntime.Fill(
+                ImportSummaryKey,
+                ("total", rows.Count.ToString()),
+                ("inserted", inserted.ToString()),
+                ("updated", updated.ToString()),
+                ("errors", errors.ToString()));
             if (errorLines.Count > 0)
                 message += Environment.NewLine + string.Join(Environment.NewLine, errorLines);
             return errors > 0 && inserted + updated == 0
@@ -200,8 +254,8 @@ public sealed class TaktTabularFileHelper
         }
         catch (Exception ex)
         {
-            Log.Error(ex, "表格{Action}失败", actionName);
-            return (false, actionName + "失败：" + ex.Message);
+            Log.Error(ex, "表格导入失败");
+            return (false, ex.Message);
         }
     }
 
@@ -274,13 +328,13 @@ public sealed class TaktTabularFileHelper
     private static string RequireWritablePath(string filePath, string extension)
     {
         if (TaktStringHelper.IsNullOrWhiteSpace(filePath))
-            throw new InvalidOperationException("文件路径不能为空。");
+            throw new InvalidOperationException("ui.text.thefilepathcannotbeempty.required");
         var fullPath = Takt.Models.Security.TaktPathGuard.RequireLocalPath(filePath);
         if (!fullPath.EndsWith(extension, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("文件扩展名必须是 " + extension + "。");
+            throw new InvalidOperationException("ui.text.thefileextensionmustbe.message" + extension);
         var dir = Path.GetDirectoryName(fullPath);
         if (TaktStringHelper.IsNullOrWhiteSpace(dir))
-            throw new InvalidOperationException("文件路径无效。");
+            throw new InvalidOperationException("ui.text.thefilepathisinvalid.invalid");
         Directory.CreateDirectory(dir);
         return fullPath;
     }
@@ -300,12 +354,12 @@ public sealed class TaktTabularFileHelper
     private static string RequireReadablePath(string filePath, string extension)
     {
         if (TaktStringHelper.IsNullOrWhiteSpace(filePath))
-            throw new InvalidOperationException("文件路径不能为空。");
+            throw new InvalidOperationException("ui.text.thefilepathcannotbeempty.required");
         var fullPath = Takt.Models.Security.TaktPathGuard.RequireLocalPath(filePath);
         if (!fullPath.EndsWith(extension, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("文件扩展名必须是 " + extension + "。");
+            throw new InvalidOperationException("ui.text.thefileextensionmustbe.message" + extension);
         if (!File.Exists(fullPath))
-            throw new InvalidOperationException("文件不存在。");
+            throw new InvalidOperationException("ui.text.filedoesnotexist.message");
         return fullPath;
     }
 

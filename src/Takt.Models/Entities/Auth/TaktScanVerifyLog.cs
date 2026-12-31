@@ -1,10 +1,10 @@
 // ========================================
 // 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Models.Entities.Auth
-// 文件名称：TaktScanProcessLog.cs
+// 文件名称：TaktScanVerifyLog.cs
 // 创建时间：2026-12-18
 // 创建人：Takt365(Cursor AI)
-// 功能描述：处理日志表 Takt_Wpf_SerialScan_ProcessLog（CodeFirst；替代 LeanSerial.DTASSET_ERROR）。
+// 功能描述：验证日志表 Takt_Wpf_SerialScan_VerifyLog（CodeFirst；替代 LeanSerial.DTASSET_ERROR）。
 //
 // 版权信息：Copyright (c) 2026 Takt  All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
@@ -19,16 +19,16 @@ using Takt.Models.Entities.Biz;
 namespace Takt.Models.Entities.Auth;
 
 /// <summary>
-/// 处理日志表。
+/// 验证日志表。
 /// </summary>
 /// <remarks>
-/// 表名：Takt_Wpf_SerialScan_ProcessLog。与 <see cref="TaktScanOperLog"/> 同库（LeanSerial），仅本应用读写。
+/// 表名：Takt_Wpf_SerialScan_VerifyLog。与 <see cref="TaktScanOperLog"/> 同库（LeanSerial），仅本应用读写。
 /// 本机上下文字段与 ScanOperLog 一致：MachineName / SystemInfo / OsUiCulture / CpuId / MacAddr。
 /// CreatedIpAddr 写当前激活网卡 IPv4。
 /// DTASSET_* 业务表不参与 CodeFirst。
 /// </remarks>
-[SugarTable("Takt_Wpf_SerialScan_ProcessLog", "处理日志表")]
-public class TaktScanProcessLog : TaktAuditEntityBase
+[SugarTable("Takt_Wpf_SerialScan_VerifyLog", "验证日志表")]
+public class TaktScanVerifyLog : TaktAuditEntityBase
 {
     /// <summary>
     /// 扫描方向。

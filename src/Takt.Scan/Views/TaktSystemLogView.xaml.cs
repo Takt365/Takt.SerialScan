@@ -66,8 +66,9 @@ public sealed partial class TaktSystemLogView : UserControl
         if (_rbac is null)
             return;
 
+        tbiLoginLog.Visibility = _rbac.Has(TaktPermCodes.MenuLogLogin) ? Visibility.Visible : Visibility.Collapsed;
         tbiOperLog.Visibility = _rbac.Has(TaktPermCodes.MenuLogOper) ? Visibility.Visible : Visibility.Collapsed;
-        tbiProcessLog.Visibility = _rbac.Has(TaktPermCodes.MenuLogProcess) ? Visibility.Visible : Visibility.Collapsed;
-        tbiRuntimeLog.Visibility = _rbac.Has(TaktPermCodes.MenuLogRun) ? Visibility.Visible : Visibility.Collapsed;
+        tbiVerifyLog.Visibility = _rbac.Has(TaktPermCodes.MenuLogVerify) ? Visibility.Visible : Visibility.Collapsed;
+        tbiRunLog.Visibility = _rbac.Has(TaktPermCodes.MenuLogRun) ? Visibility.Visible : Visibility.Collapsed;
     }
 }

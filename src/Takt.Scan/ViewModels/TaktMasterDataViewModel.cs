@@ -342,7 +342,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(CurrentReloadPerm(), out var denyReload))
         {
             StatusText = denyReload;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyReload);
+            _appStatus.Set("ui.text.insufficientperms.message", denyReload);
             return;
         }
 
@@ -409,7 +409,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(CurrentQueryPerm(), out var denyQuery))
         {
             StatusText = denyQuery;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyQuery);
+            _appStatus.Set("ui.text.insufficientperms.message", denyQuery);
             return;
         }
 
@@ -425,7 +425,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(CurrentResetPerm(), out var denyReset))
         {
             StatusText = denyReset;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyReset);
+            _appStatus.Set("ui.text.insufficientperms.message", denyReset);
             return;
         }
 
@@ -574,7 +574,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(TaktPermCodes.ActionMaterialUpdate, out var denyUpdate))
         {
             StatusText = denyUpdate;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyUpdate);
+            _appStatus.Set("ui.text.insufficientperms.message", denyUpdate);
             return;
         }
 
@@ -613,7 +613,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(TaktPermCodes.ActionModelUpdate, out var denyUpdate))
         {
             StatusText = denyUpdate;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyUpdate);
+            _appStatus.Set("ui.text.insufficientperms.message", denyUpdate);
             return;
         }
 
@@ -650,7 +650,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(TaktPermCodes.ActionDestUpdate, out var denyUpdate))
         {
             StatusText = denyUpdate;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyUpdate);
+            _appStatus.Set("ui.text.insufficientperms.message", denyUpdate);
             return;
         }
 
@@ -788,7 +788,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(saveCode, out var denySave))
         {
             StatusText = denySave;
-            _appStatus.Set("ui.text.insufficientPerms.message", denySave);
+            _appStatus.Set("ui.text.insufficientperms.message", denySave);
             return;
         }
 
@@ -849,7 +849,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(saveCode, out var denySave))
         {
             StatusText = denySave;
-            _appStatus.Set("ui.text.insufficientPerms.message", denySave);
+            _appStatus.Set("ui.text.insufficientperms.message", denySave);
             return;
         }
 
@@ -909,7 +909,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(saveCode, out var denySave))
         {
             StatusText = denySave;
-            _appStatus.Set("ui.text.insufficientPerms.message", denySave);
+            _appStatus.Set("ui.text.insufficientperms.message", denySave);
             return;
         }
 
@@ -983,7 +983,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(permCode, out var denyDelete))
         {
             StatusText = denyDelete;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyDelete);
+            _appStatus.Set("ui.text.insufficientperms.message", denyDelete);
             return;
         }
 
@@ -1072,7 +1072,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(permCode, out var deny))
         {
             StatusText = deny;
-            _appStatus.Set("ui.text.insufficientPerms.message", deny);
+            _appStatus.Set("ui.text.insufficientperms.message", deny);
             return;
         }
 
@@ -1110,8 +1110,21 @@ public partial class TaktMasterDataViewModel : ObservableObject
             WriteMasterLog(method, request, result.Success, result.Message, (int)sw.ElapsedMilliseconds);
             StatusText = result.Message;
             _appStatus.Set(result.Success ? (isUpload ? "ui.text.basicdatauploadedsuccessfully.success" : "ui.text.basicdataimportedsuccessfully.success") : (isUpload ? "ui.text.basicdatauploadfailed.error" : "ui.text.basicdataimportfailed.error"), result.Message);
+            TaktImportSummary? summary = null;
+            if (Takt.Models.Helpers.TaktTabularFileHelper.TryParseImportResult(result.Message, out var inserted, out var updated, out var errors, out var errorLines))
+            {
+                summary = new TaktImportSummary { Total = inserted + updated + errors, Inserted = inserted, Updated = updated, Errors = errors };
+                summary.ErrorLines.AddRange(errorLines);
+            }
+
             if (!result.Success)
             {
+                if (summary is not null)
+                {
+                    await summary.ShowAsync(_dialogs, isUpload);
+                    return;
+                }
+
                 await _dialogs.ShowErrorAsync(isUpload ? "ui.text.uploadfailed.error" : "ui.text.importfailed.error", result.Message);
                 return;
             }
@@ -1119,7 +1132,10 @@ public partial class TaktMasterDataViewModel : ObservableObject
             RefreshAll(setStatus: false);
             StatusText = result.Message;
             _scanOut.InvalidateLookups();
-            await _dialogs.ShowInfoAsync(isUpload ? "ui.text.uploadresults.message" : "ui.text.importresults.message", result.Message);
+            if (summary is not null)
+                await summary.ShowAsync(_dialogs, isUpload);
+            else
+                await _dialogs.ShowInfoAsync(isUpload ? "ui.text.uploadresults.message" : "ui.text.importresults.message", result.Message);
         }
         catch (Exception ex)
         {
@@ -1153,7 +1169,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         {
             var choice = await _dialogs.ShowImportAsync(
                 "ui.text.import.label" + tabName,
-                "ui.text.pleasedownloadthetemplatefirstfillintheh.message");
+                "ui.text.msgimportstepdownload.message\nui.text.msgimportstepfill.message");
             if (choice == TaktImportDialogChoice.DownloadTemplate)
             {
                 await DownloadMasterImportTemplateAsync();
@@ -1241,7 +1257,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (!_rbac.TryDemand(permCode, out var deny))
         {
             StatusText = deny;
-            _appStatus.Set("ui.text.insufficientPerms.message", deny);
+            _appStatus.Set("ui.text.insufficientperms.message", deny);
             return;
         }
 
@@ -1577,7 +1593,7 @@ public partial class TaktMasterDataViewModel : ObservableObject
         if (_rbac.TryDemand(CurrentUpdatePerm(), out var deny))
             return true;
         StatusText = deny;
-        _appStatus.Set("ui.text.insufficientPerms.message", deny);
+        _appStatus.Set("ui.text.insufficientperms.message", deny);
         return false;
     }
 

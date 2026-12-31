@@ -384,7 +384,7 @@ public partial class TaktReportViewModel : ObservableObject
         if (_rbac.TryDemand(permCode, out var deny))
             return true;
         StatusText = deny;
-        _appStatus.Set("ui.text.insufficientPerms.message", deny);
+        _appStatus.Set("ui.text.insufficientperms.message", deny);
         return false;
     }
 
@@ -402,7 +402,7 @@ public partial class TaktReportViewModel : ObservableObject
         if (_rbac.TryDemand(permCode, out var deny))
             return true;
         StatusText = deny;
-        _appStatus.Set("ui.text.insufficientPerms.message", deny);
+        _appStatus.Set("ui.text.insufficientperms.message", deny);
         return false;
     }
 
@@ -508,7 +508,7 @@ public partial class TaktReportViewModel : ObservableObject
         if (demandQuery && !_rbac.TryDemand(permCode, out var denyQuery))
         {
             StatusText = denyQuery;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyQuery);
+            _appStatus.Set("ui.text.insufficientperms.message", denyQuery);
             return;
         }
 
@@ -581,7 +581,7 @@ public partial class TaktReportViewModel : ObservableObject
         if (!_rbac.TryDemand(permCode, out var denyExport))
         {
             StatusText = denyExport;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyExport);
+            _appStatus.Set("ui.text.insufficientperms.message", denyExport);
             return;
         }
 

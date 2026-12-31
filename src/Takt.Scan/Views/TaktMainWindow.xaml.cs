@@ -48,11 +48,6 @@ public sealed partial class TaktMainWindow : Window
     /// <summary>
     /// 退出日志 JSON 序列化选项。
     /// </summary>
-    private static readonly JsonSerializerSettings ExitLogJsonOptions = new()
-    {
-        StringEscapeHandling = StringEscapeHandling.Default
-    };
-
     /// <summary>
     /// 上一次窗口呈现状态。
     /// </summary>
@@ -89,7 +84,6 @@ public sealed partial class TaktMainWindow : Window
     /// <summary>
     /// 操作日志。
     /// </summary>
-    private readonly ITaktScanOperLogService _operLogService;
 
     /// <summary>
     /// 权限服务。
@@ -121,13 +115,6 @@ public sealed partial class TaktMainWindow : Window
     /// </summary>
     private bool _exitLogged;
 
-    /// <summary>
-    /// 退出方式。
-    /// </summary>
-    /// <remarks>
-    /// Close=关闭窗口，Exit=退出按钮。
-    /// </remarks>
-    private string _exitMethod = "Close";
 
     /// <summary>
     /// 当前页面标记。
@@ -151,9 +138,6 @@ public sealed partial class TaktMainWindow : Window
     /// <param name="loginViewModel">
     /// 登录信息。
     /// </param>
-    /// <param name="operLogService">
-    /// 操作日志。
-    /// </param>
     /// <param name="rbac">
     /// 权限服务。
     /// </param>
@@ -164,13 +148,11 @@ public sealed partial class TaktMainWindow : Window
         TaktMainViewModel viewModel,
         ITaktDialogService dialogs,
         TaktLoginViewModel loginViewModel,
-        ITaktScanOperLogService operLogService,
         ITaktRbacService rbac,
         ITaktScanCultureService culture)
     {
         ViewModel = viewModel;
         _loginViewModel = loginViewModel;
-        _operLogService = operLogService;
         _rbac = rbac;
         _culture = culture;
         InitializeComponent();
@@ -260,7 +242,7 @@ public sealed partial class TaktMainWindow : Window
             ViewModel.ScanOut.ClearSessionTotals();
             ucSettings.SetActive(false);
             ucHelp.SetActive(false);
-            EnsureExitLogged(_exitMethod);
+            EnsureExitLogged();
             TaktLocalizer.Changed -= OnAboutCultureChanged;
             TaktThemeHelper.ThemeChanged -= OnThemeChanged;
             _rbac.CurrentAvatarChanged -= OnCurrentAvatarChanged;
@@ -280,54 +262,19 @@ public sealed partial class TaktMainWindow : Window
     /// </param>
     private void OnExitClick(object sender, RoutedEventArgs e)
     {
-        _exitMethod = "Exit";
-        EnsureExitLogged("Exit");
+        EnsureExitLogged();
         Close();
     }
 
     /// <summary>
-    /// 写入退出操作日志，同一会话只写一次。
+    /// 退出时写入一次退出登录日志。
     /// </summary>
-    /// <param name="operMethod">
-    /// 退出方式，Close 或 Exit。
-    /// </param>
-    private void EnsureExitLogged(string operMethod)
+    private void EnsureExitLogged()
     {
         if (_exitLogged)
             return;
         _exitLogged = true;
-
-        var initDb = true;
-        string maskedConnection = string.Empty;
-        try
-        {
-            initDb = ViewModel.Shell.Connection.InitDb;
-            maskedConnection = ViewModel.Shell.Connection.MaskedConnectionString();
-        }
-        catch (Exception ex)
-        {
-            Log.Debug(ex, "退出操作日志：获取连接信息失败");
-        }
-
-        var requestParam = JsonConvert.SerializeObject(new
-        {
-            source = operMethod,
-            userDisplayName = _loginViewModel.UserDisplayName,
-            machineName = _loginViewModel.MachineName,
-            hostName = _loginViewModel.HostName,
-            localIpv4Addresses = _loginViewModel.LocalIpv4Addresses,
-            macAddr = _loginViewModel.MacAddr,
-            systemInfo = _loginViewModel.SystemInfo,
-            osCulture = _loginViewModel.OsCulture,
-            cpuName = _loginViewModel.CpuName,
-            cpuId = _loginViewModel.CpuId,
-            architecture = _loginViewModel.Architecture,
-            frameworkDescription = _loginViewModel.FrameworkDescription,
-            capturedAt = _loginViewModel.CapturedAtText,
-            connection = maskedConnection
-        }, ExitLogJsonOptions);
-
-        _operLogService.Write("exit", operMethod, requestParam, """{"outcome":"success","message":"ui.text.exitprogram.hint"}""", string.Empty, true, (int)_sessionWatch.ElapsedMilliseconds, true, initDb);
+        _loginViewModel.WriteLogout((int)_sessionWatch.ElapsedMilliseconds);
     }
 
     /// <summary>
@@ -559,8 +506,9 @@ public sealed partial class TaktMainWindow : Window
     /// </returns>
     private bool HasLogAccess()
         => _rbac.Has(TaktPermCodes.MenuLog)
+            || _rbac.Has(TaktPermCodes.MenuLogLogin)
             || _rbac.Has(TaktPermCodes.MenuLogOper)
-            || _rbac.Has(TaktPermCodes.MenuLogProcess)
+            || _rbac.Has(TaktPermCodes.MenuLogVerify)
             || _rbac.Has(TaktPermCodes.MenuLogRun);
 
     /// <summary>

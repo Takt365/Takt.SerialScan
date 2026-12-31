@@ -39,11 +39,6 @@ public interface ITaktDbContext
     TaktInitDbResult InitDb(bool enabled = true);
 
     /// <summary>
-    /// 补齐日志表、权限表与多语言表。
-    /// </summary>
-    void EnsureAppTables();
-
-    /// <summary>
     /// 按 SeedData 开关写入或更新种子行。
     /// </summary>
     /// <param name="enabled">

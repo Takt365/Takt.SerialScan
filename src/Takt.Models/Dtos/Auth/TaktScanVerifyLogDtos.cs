@@ -1,10 +1,10 @@
 // ========================================
 // 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Models.Dtos.Auth
-// 文件名称：TaktScanProcessLogDtos.cs
+// 文件名称：TaktScanVerifyLogDtos.cs
 // 创建时间：2026-12-22
 // 创建人：Takt365(Cursor AI)
-// 功能描述：处理日志 Dto / QueryDto / CreateDto / UpdateDto / ImportDto / ExportDto。
+// 功能描述：验证日志 Dto / QueryDto / CreateDto / UpdateDto / ImportDto / ExportDto。
 //
 // 版权信息：Copyright (c) 2026 Takt All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
@@ -15,13 +15,13 @@ using Takt.Models.Common;
 namespace Takt.Models.Dtos.Auth;
 
 /// <summary>
-/// 处理日志。
+/// 验证日志。
 /// </summary>
 /// <remarks>
-/// 对应实体 TaktScanProcessLog，表 Takt_Wpf_SerialScan_ProcessLog。
+/// 对应实体 TaktScanVerifyLog，表 Takt_Wpf_SerialScan_VerifyLog。
 /// 解锁密码不进入列表、查询、导出传输对象。
 /// </remarks>
-public sealed class TaktScanProcessLogDto
+public sealed class TaktScanVerifyLogDto
 {
     /// <summary>
     /// 主键 Id。
@@ -159,7 +159,7 @@ public sealed class TaktScanProcessLogDto
 }
 
 /// <summary>
-/// 处理日志查询。
+/// 验证日志查询。
 /// </summary>
 /// <remarks>
 /// 普通查询只使用 Keyword。
@@ -168,7 +168,7 @@ public sealed class TaktScanProcessLogDto
 /// IsDeleted：空=全部，0=未删除，1=已删除。
 /// 日期条件使用 Start、End 后缀表示期间。
 /// </remarks>
-public sealed class TaktScanProcessLogQueryDto : TaktPagedQuery
+public sealed class TaktScanVerifyLogQueryDto : TaktPagedQuery
 {
     /// <summary>
     /// 扫描方向。
@@ -363,12 +363,12 @@ public sealed class TaktScanProcessLogQueryDto : TaktPagedQuery
 }
 
 /// <summary>
-/// 处理日志新增。
+/// 验证日志新增。
 /// </summary>
 /// <remarks>
 /// 解锁密码只用于写入，不进入列表与导出。
 /// </remarks>
-public class TaktScanProcessLogCreateDto
+public class TaktScanVerifyLogCreateDto
 {
     /// <summary>
     /// 扫描方向。
@@ -474,12 +474,12 @@ public class TaktScanProcessLogCreateDto
 }
 
 /// <summary>
-/// 处理日志更新。
+/// 验证日志更新。
 /// </summary>
 /// <remarks>
 /// 继承新增字段，并按 Id 更新。解锁密码只用于写入，不进入列表与导出。
 /// </remarks>
-public sealed class TaktScanProcessLogUpdateDto : TaktScanProcessLogCreateDto
+public sealed class TaktScanVerifyLogUpdateDto : TaktScanVerifyLogCreateDto
 {
     /// <summary>
     /// 主键 Id。
@@ -493,12 +493,12 @@ public sealed class TaktScanProcessLogUpdateDto : TaktScanProcessLogCreateDto
 }
 
 /// <summary>
-/// 处理日志导入。
+/// 验证日志导入。
 /// </summary>
 /// <remarks>
 /// 导入不含解锁密码。
 /// </remarks>
-public sealed class TaktScanProcessLogImportDto
+public sealed class TaktScanVerifyLogImportDto
 {
     /// <summary>
     /// 扫描方向。
@@ -549,12 +549,12 @@ public sealed class TaktScanProcessLogImportDto
 }
 
 /// <summary>
-/// 处理日志导出。
+/// 验证日志导出。
 /// </summary>
 /// <remarks>
 /// 导出不含解锁密码。
 /// </remarks>
-public sealed class TaktScanProcessLogExportDto
+public sealed class TaktScanVerifyLogExportDto
 {
     /// <summary>
     /// 主键 Id。

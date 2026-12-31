@@ -6,7 +6,7 @@
   <img src="src/Takt.Scan/Assets/takt-scan.png" alt="シリアルスキャン" width="96" />
 </p>
 
-<p align="center"><strong>タクトを算出 · バランスを調整 · 生産ラインを安定化</strong></p>
+<p align="center"><strong>タクト · バランス · 安定稼働</strong></p>
 
 完成品シリアル番号を読み取り、データベースへ書き込みます。業務は**入庫**と**出庫**の 2 系統です。
 

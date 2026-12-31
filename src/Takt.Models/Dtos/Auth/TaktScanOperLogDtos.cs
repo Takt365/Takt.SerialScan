@@ -30,6 +30,26 @@ public sealed class TaktScanOperLogDto
     public long Id { get; set; } = 0;
 
     /// <summary>
+    /// 操作模块。
+    /// </summary>
+    public string? OperModule { get; set; }
+
+    /// <summary>
+    /// 操作用户。
+    /// </summary>
+    public string? OperUser { get; set; }
+
+    /// <summary>
+    /// 操作 IP。
+    /// </summary>
+    public string? OperIp { get; set; }
+
+    /// <summary>
+    /// 操作时间。
+    /// </summary>
+    public DateTime? OperTime { get; set; }
+
+    /// <summary>
     /// 操作类型。
     /// </summary>
     public string OperType { get; set; } = string.Empty;
@@ -202,6 +222,31 @@ public sealed class TaktScanOperLogDto
 public sealed class TaktScanOperLogQueryDto : TaktPagedQuery
 {
     /// <summary>
+    /// 操作模块。
+    /// </summary>
+    public string? OperModule { get; set; }
+
+    /// <summary>
+    /// 操作用户。
+    /// </summary>
+    public string? OperUser { get; set; }
+
+    /// <summary>
+    /// 操作 IP。
+    /// </summary>
+    public string? OperIp { get; set; }
+
+    /// <summary>
+    /// 操作时间起。
+    /// </summary>
+    public DateTime? OperTimeStart { get; set; }
+
+    /// <summary>
+    /// 操作时间止。
+    /// </summary>
+    public DateTime? OperTimeEnd { get; set; }
+
+    /// <summary>
     /// 操作类型。
     /// </summary>
     public string OperType { get; set; } = string.Empty;
@@ -370,6 +415,26 @@ public sealed class TaktScanOperLogQueryDto : TaktPagedQuery
 public class TaktScanOperLogCreateDto
 {
     /// <summary>
+    /// 操作模块。
+    /// </summary>
+    public string? OperModule { get; set; }
+
+    /// <summary>
+    /// 操作用户。
+    /// </summary>
+    public string? OperUser { get; set; }
+
+    /// <summary>
+    /// 操作 IP。
+    /// </summary>
+    public string? OperIp { get; set; }
+
+    /// <summary>
+    /// 操作时间。
+    /// </summary>
+    public DateTime? OperTime { get; set; }
+
+    /// <summary>
     /// 操作类型。
     /// </summary>
     public string OperType { get; set; } = string.Empty;
@@ -483,6 +548,26 @@ public sealed class TaktScanOperLogUpdateDto : TaktScanOperLogCreateDto
 public sealed class TaktScanOperLogImportDto
 {
     /// <summary>
+    /// 操作模块。
+    /// </summary>
+    public string? OperModule { get; set; }
+
+    /// <summary>
+    /// 操作用户。
+    /// </summary>
+    public string? OperUser { get; set; }
+
+    /// <summary>
+    /// 操作 IP。
+    /// </summary>
+    public string? OperIp { get; set; }
+
+    /// <summary>
+    /// 操作时间。
+    /// </summary>
+    public DateTime? OperTime { get; set; }
+
+    /// <summary>
     /// 操作类型。
     /// </summary>
     public string OperType { get; set; } = string.Empty;
@@ -559,6 +644,26 @@ public sealed class TaktScanOperLogExportDto
     /// 创建时间。
     /// </summary>
     public DateTime CreatedAt { get; set; }
+
+    /// <summary>
+    /// 操作模块。
+    /// </summary>
+    public string? OperModule { get; set; }
+
+    /// <summary>
+    /// 操作用户。
+    /// </summary>
+    public string? OperUser { get; set; }
+
+    /// <summary>
+    /// 操作 IP。
+    /// </summary>
+    public string? OperIp { get; set; }
+
+    /// <summary>
+    /// 操作时间。
+    /// </summary>
+    public DateTime? OperTime { get; set; }
 
     /// <summary>
     /// 操作类型。

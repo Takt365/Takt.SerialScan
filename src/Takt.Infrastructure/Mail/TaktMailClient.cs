@@ -107,7 +107,7 @@ public sealed class TaktMailClient : ITaktMailClient
             : endpoint.PasswordLoadStatus;
 
         Log.Information(
-            "邮件发送诊断: 类型={Kind} SMTP={Smtp}:{Port} Security={Security} From={From} 用户{User} PasswordLoad={PwdStatus} 密文长度={CipherLen} 明文长度={PwdLen} 收件人={To}",
+            "邮件发送诊断: 类型={Kind} SMTP={Smtp}:{Port} Security={Security} From={From} 用户{User} PasswordLoad={PwdStatus} 收件人={To}",
             kind,
             host,
             endpoint.Port,
@@ -115,8 +115,6 @@ public sealed class TaktMailClient : ITaktMailClient
             endpoint.FromAddress,
             user,
             pwdStatus,
-            endpoint.PasswordCipherLength,
-            password.Length,
             endpoint.ToAddress);
 
         if (TaktStringHelper.IsNullOrWhiteSpace(host))
@@ -130,9 +128,9 @@ public sealed class TaktMailClient : ITaktMailClient
             var reason = pwdStatus switch
             {
                 "MissingCipher" => "本地密码错误：SerialScanMail.xml 未配置 PasswordEncrypted。",
-                "InvalidCipher" => "本地密码错误：PasswordEncrypted 不是合法 DPAPI Base64。",
-                "DecryptFailed" => "本地密码错误：DPAPI 解密失败。请用运行本程序的同一 Windows 用户重写密文。",
-                "EmptyPlain" => "本地密码错误：DPAPI 解密成功但明文为空。",
+                "InvalidCipher" => "本地密码错误：PasswordEncrypted 密文格式无效。",
+                "DecryptFailed" => "本地密码错误：密码解密失败。请用运行本程序的同一 Windows 用户重写密文。",
+                "EmptyPlain" => "本地密码错误：密码解密后为空。",
                 _ => "本地密码错误：解密后密码为空。"
             };
             Log.Error("邮件发送诊断: 结论={Reason} PasswordLoad={PwdStatus}", reason, pwdStatus);

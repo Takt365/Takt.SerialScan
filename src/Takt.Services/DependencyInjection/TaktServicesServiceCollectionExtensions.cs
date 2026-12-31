@@ -42,7 +42,9 @@ public static class TaktServicesServiceCollectionExtensions
             .Map(dest => dest.OperStatusText, src => TaktResultDict.DisplayName(src.OperStatus == 1));
         TypeAdapterConfig<TaktScanOperLog, TaktScanOperLogExportDto>.NewConfig()
             .Map(dest => dest.OperStatusText, src => TaktResultDict.DisplayName(src.OperStatus == 1));
-        services.AddSingleton<ITaktRuntimeLogService, TaktRuntimeLogService>();
+        services.AddSingleton<ITaktScanRunLogService, TaktScanRunLogService>();
+        services.AddSingleton<ITaktScanLoginLogService, TaktScanLoginLogService>();
+        services.AddSingleton<ITaktLogMaintenanceService, TaktLogMaintenanceService>();
         services.AddSingleton<ITaktHostInfoService, TaktHostInfoService>();
         services.AddSingleton<ITaktScanOperLogService, TaktScanOperLogService>();
         services.AddSingleton<ITaktSeedService, TaktSeedService>();
@@ -61,7 +63,7 @@ public static class TaktServicesServiceCollectionExtensions
         services.AddSingleton<ITaktDtassetScannerAllService, TaktDtassetScannerAllService>();
         services.AddSingleton<ITaktDtassetScannerInService, TaktDtassetScannerInService>();
         services.AddSingleton<ITaktDtassetScannerOutService, TaktDtassetScannerOutService>();
-        services.AddSingleton<ITaktScanProcessLogService, TaktScanProcessLogService>();
+        services.AddSingleton<ITaktScanVerifyLogService, TaktScanVerifyLogService>();
         services.AddSingleton<ITaktScanRoleMenuService, TaktScanRoleMenuService>();
         services.AddSingleton<ITaktScanRoleService, TaktScanRoleService>();
         services.AddSingleton<ITaktScanUserRoleService, TaktScanUserRoleService>();

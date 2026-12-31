@@ -1,10 +1,10 @@
 // ========================================
 // 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Services.Implementations.Auth
-// 文件名称：TaktScanProcessLogService.cs
+// 文件名称：TaktScanVerifyLogService.cs
 // 创建时间：2026-12-23
 // 创建人：Takt365(Cursor AI)
-// 功能描述：处理日志 服务实现。
+// 功能描述：验证日志 服务实现。
 //
 // 版权信息：Copyright (c) 2026 Takt All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
@@ -30,17 +30,17 @@ using Takt.Models.Helpers;
 namespace Takt.Services.Implementations.Auth;
 
 /// <summary>
-/// 处理日志 服务实现。
+/// 验证日志 服务实现。
 /// </summary>
 /// <remarks>
-/// 对应 TaktScanProcessLogDtos。
+/// 对应 TaktScanVerifyLogDtos。
 /// </remarks>
-public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
+public sealed class TaktScanVerifyLogService : ITaktScanVerifyLogService
 {
-    private readonly ITaktRepository<TaktScanProcessLog> _scanProcessLogRepository;
+    private readonly ITaktRepository<TaktScanVerifyLog> _scanVerifyLogRepository;
 
     /// <summary>
-    /// 构造处理日志 服务。
+    /// 构造验证日志 服务。
     /// </summary>
     /// <param name="repository">
     /// 通用实体仓储。
@@ -48,14 +48,14 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <param name="dbOptions">
     /// 数据库配置。
     /// </param>
-    public TaktScanProcessLogService(ITaktRepository<TaktScanProcessLog> repository, TaktDbOptions dbOptions)
+    public TaktScanVerifyLogService(ITaktRepository<TaktScanVerifyLog> repository, TaktDbOptions dbOptions)
     {
         var options = dbOptions ?? throw new ArgumentNullException(nameof(dbOptions));
-        _scanProcessLogRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _scanVerifyLogRepository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
     /// <summary>
-    /// 分页查询处理日志。
+    /// 分页查询验证日志。
     /// </summary>
     /// <param name="query">
     /// 查询条件。日期条件使用 Start、End 后缀。
@@ -63,16 +63,16 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <returns>
     /// 分页结果。
     /// </returns>
-    public async Task<TaktPagedResult<TaktScanProcessLogDto>> GetScanProcessLogListAsync(TaktScanProcessLogQueryDto? query)
+    public async Task<TaktPagedResult<TaktScanVerifyLogDto>> GetScanVerifyLogListAsync(TaktScanVerifyLogQueryDto? query)
     {
-        query ??= new TaktScanProcessLogQueryDto();
+        query ??= new TaktScanVerifyLogQueryDto();
         var predicate = QueryExpression(query);
-        var (data, total) = await _scanProcessLogRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
+        var (data, total) = await _scanVerifyLogRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
         var pageIndex = query.PageIndex < 1 ? 1 : query.PageIndex;
         var pageSize = query.PageSize;
-        return new TaktPagedResult<TaktScanProcessLogDto>
+        return new TaktPagedResult<TaktScanVerifyLogDto>
         {
-            Items = data.Adapt<List<TaktScanProcessLogDto>>(),
+            Items = data.Adapt<List<TaktScanVerifyLogDto>>(),
             PageIndex = pageSize <= 0 ? 1 : pageIndex,
             PageSize = pageSize <= 0 ? data.Count : pageSize,
             TotalCount = total
@@ -80,7 +80,7 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     }
 
     /// <summary>
-    /// 读取一条处理日志。
+    /// 读取一条验证日志。
     /// </summary>
     /// <param name="id">
     /// 主键 Id。
@@ -88,14 +88,14 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <returns>
     /// 找到的行；没有时为 null。
     /// </returns>
-    public async Task<TaktScanProcessLogDto?> GetScanProcessLogByIdAsync(long id)
+    public async Task<TaktScanVerifyLogDto?> GetScanVerifyLogByIdAsync(long id)
     {
-        var entity = await _scanProcessLogRepository.GetByIdAsync(id).ConfigureAwait(false);
-        return entity?.Adapt<TaktScanProcessLogDto>();
+        var entity = await _scanVerifyLogRepository.GetByIdAsync(id).ConfigureAwait(false);
+        return entity?.Adapt<TaktScanVerifyLogDto>();
     }
 
     /// <summary>
-    /// 新增处理日志。
+    /// 新增验证日志。
     /// </summary>
     /// <param name="dto">
     /// 新增传输对象。
@@ -103,16 +103,16 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <returns>
     /// 新增后的行。
     /// </returns>
-    public async Task<TaktScanProcessLogDto> CreateScanProcessLogAsync(TaktScanProcessLogCreateDto dto)
+    public async Task<TaktScanVerifyLogDto> CreateScanVerifyLogAsync(TaktScanVerifyLogCreateDto dto)
     {
         TaktDtoValidator.EnsureValid(dto);
-        var entity = dto.Adapt<TaktScanProcessLog>();
-        entity = await _scanProcessLogRepository.CreateAsync(entity).ConfigureAwait(false);
-        return entity.Adapt<TaktScanProcessLogDto>();
+        var entity = dto.Adapt<TaktScanVerifyLog>();
+        entity = await _scanVerifyLogRepository.CreateAsync(entity).ConfigureAwait(false);
+        return entity.Adapt<TaktScanVerifyLogDto>();
     }
 
     /// <summary>
-    /// 更新处理日志。
+    /// 更新验证日志。
     /// </summary>
     /// <param name="dto">
     /// 更新传输对象。
@@ -120,29 +120,29 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <returns>
     /// 更新后的行。
     /// </returns>
-    public async Task<TaktScanProcessLogDto> UpdateScanProcessLogAsync(TaktScanProcessLogUpdateDto dto)
+    public async Task<TaktScanVerifyLogDto> UpdateScanVerifyLogAsync(TaktScanVerifyLogUpdateDto dto)
     {
         TaktDtoValidator.EnsureValid(dto);
-        var entity = await _scanProcessLogRepository.GetByIdAsync(dto.Id).ConfigureAwait(false)
+        var entity = await _scanVerifyLogRepository.GetByIdAsync(dto.Id).ConfigureAwait(false)
             ?? throw new InvalidOperationException("ui.text.recorddoesnotexist.message");
         var keptExtField = entity.ExtField;
         var keptRemark = entity.Remark;
         dto.Adapt(entity);
         entity.ExtField ??= keptExtField;
         entity.Remark ??= keptRemark;
-        await _scanProcessLogRepository.UpdateAsync(entity).ConfigureAwait(false);
-        return entity.Adapt<TaktScanProcessLogDto>();
+        await _scanVerifyLogRepository.UpdateAsync(entity).ConfigureAwait(false);
+        return entity.Adapt<TaktScanVerifyLogDto>();
     }
 
     /// <summary>
-    /// 删除处理日志。
+    /// 删除验证日志。
     /// </summary>
     /// <param name="id">
     /// 主键 Id。
     /// </param>
-    public async Task DeleteScanProcessLogAsync(long id)
+    public async Task DeleteScanVerifyLogAsync(long id)
     {
-        await _scanProcessLogRepository.DeleteAsync(id).ConfigureAwait(false);
+        await _scanVerifyLogRepository.DeleteAsync(id).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -157,8 +157,8 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <returns>
     /// 文件名与文件内容。
     /// </returns>
-    public Task<(string fileName, byte[] content)> GetScanProcessLogTemplateAsync(string? sheetName = null, string? fileName = null)
-        => Task.Run(() => TaktExcelHelper.BuildTemplate(typeof(TaktScanProcessLogImportDto), sheetName, fileName));
+    public Task<(string fileName, byte[] content)> GetScanVerifyLogTemplateAsync(string? sheetName = null, string? fileName = null)
+        => Task.Run(() => TaktExcelHelper.BuildTemplate(typeof(TaktScanVerifyLogImportDto), sheetName, fileName));
 
     /// <summary>
     /// 从 Excel 导入。
@@ -172,8 +172,8 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <returns>
     /// 成功数、失败数与错误说明。
     /// </returns>
-    public Task<(int success, int fail, List<string> errors)> ImportScanProcessLogAsync(Stream fileStream, string? sheetName = null)
-        => Task.Run(() => TaktExcelHelper.ImportFile<TaktScanProcessLogImportDto>(fileStream, sheetName, TaktDtoValidator.EnsureValid, row => _scanProcessLogRepository.CreateAsync(row.Adapt<TaktScanProcessLog>()).GetAwaiter().GetResult()));
+    public Task<(int success, int fail, List<string> errors)> ImportScanVerifyLogAsync(Stream fileStream, string? sheetName = null)
+        => Task.Run(() => TaktExcelHelper.ImportFile<TaktScanVerifyLogImportDto>(fileStream, sheetName, TaktDtoValidator.EnsureValid, row => _scanVerifyLogRepository.CreateAsync(row.Adapt<TaktScanVerifyLog>()).GetAwaiter().GetResult()));
 
     /// <summary>
     /// 导出 Excel。
@@ -190,11 +190,11 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <returns>
     /// 文件名与文件内容。
     /// </returns>
-    public async Task<(string fileName, byte[] fileContent)> ExportScanProcessLogAsync(TaktScanProcessLogQueryDto? query = null, string? sheetName = null, string? fileName = null)
+    public async Task<(string fileName, byte[] fileContent)> ExportScanVerifyLogAsync(TaktScanVerifyLogQueryDto? query = null, string? sheetName = null, string? fileName = null)
     {
         var predicate = QueryExpression(query);
-        var list = await _scanProcessLogRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
-        return TaktExcelHelper.BuildExport(list.Adapt<List<TaktScanProcessLogExportDto>>(), sheetName, fileName);
+        var list = await _scanVerifyLogRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
+        return TaktExcelHelper.BuildExport(list.Adapt<List<TaktScanVerifyLogExportDto>>(), sheetName, fileName);
     }
 
     /// <summary>
@@ -209,10 +209,10 @@ public sealed class TaktScanProcessLogService : ITaktScanProcessLogService
     /// <remarks>
     /// Keyword 匹配字符串字段。日期条件使用 Start、End 后缀。未指定删除标记时排除已删除行。
     /// </remarks>
-    private static Expression<Func<TaktScanProcessLog, bool>> QueryExpression(TaktScanProcessLogQueryDto? queryDto)
+    private static Expression<Func<TaktScanVerifyLog, bool>> QueryExpression(TaktScanVerifyLogQueryDto? queryDto)
     {
-        queryDto ??= new TaktScanProcessLogQueryDto();
-        var exp = Expressionable.Create<TaktScanProcessLog>();
+        queryDto ??= new TaktScanVerifyLogQueryDto();
+        var exp = Expressionable.Create<TaktScanVerifyLog>();
 
         var keyword = TaktKeyword.Normalize(queryDto.Keyword);
         if (keyword.Length > 0)

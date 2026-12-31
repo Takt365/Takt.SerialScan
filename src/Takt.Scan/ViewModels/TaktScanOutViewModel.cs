@@ -275,7 +275,7 @@ public partial class TaktScanOutViewModel : ObservableObject
         {
             LastResultText = denySubmit;
             IsLastResultError = true;
-            _appStatus.Set("ui.text.insufficientPerms.message", denySubmit);
+            _appStatus.Set("ui.text.insufficientperms.message", denySubmit);
             return;
         }
 
@@ -391,7 +391,7 @@ public partial class TaktScanOutViewModel : ObservableObject
         {
             LastResultText = denyUnlock;
             IsLastResultError = true;
-            _appStatus.Set("ui.text.insufficientPerms.message", denyUnlock);
+            _appStatus.Set("ui.text.insufficientperms.message", denyUnlock);
             return;
         }
 
@@ -608,7 +608,7 @@ public partial class TaktScanOutViewModel : ObservableObject
         {
             LastResultText = deny;
             IsLastResultError = true;
-            _appStatus.Set("ui.text.insufficientPerms.message", deny);
+            _appStatus.Set("ui.text.insufficientperms.message", deny);
             return;
         }
 
@@ -633,7 +633,7 @@ public partial class TaktScanOutViewModel : ObservableObject
         {
             LastResultText = deny;
             IsLastResultError = true;
-            _appStatus.Set("ui.text.insufficientPerms.message", deny);
+            _appStatus.Set("ui.text.insufficientperms.message", deny);
             return;
         }
 

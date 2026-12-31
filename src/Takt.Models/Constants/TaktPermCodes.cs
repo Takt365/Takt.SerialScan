@@ -163,17 +163,25 @@ public static class TaktPermCodes
     public const string MenuLog = "dir:scan:log:list";
 
     /// <summary>
+    /// 登录日志菜单。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：menu:scan:loglogin:list。
+    /// </remarks>
+    public const string MenuLogLogin = "menu:scan:loglogin:list";
+
+    /// <summary>
     /// 操作日志。
     /// </summary>
     public const string MenuLogOper = "menu:scan:logoper:list";
 
     /// <summary>
-    /// 处理日志。
+    /// 验证日志。
     /// </summary>
-    public const string MenuLogProcess = "menu:scan:logprocess:list";
+    public const string MenuLogVerify = "menu:scan:logverify:list";
 
     /// <summary>
-    /// 运行日志。
+    /// 执行日志。
     /// </summary>
     public const string MenuLogRun = "menu:scan:logrun:list";
 
@@ -900,6 +908,46 @@ public static class TaktPermCodes
     public const string ActionTranslationExport = "btn:scan:translation:export";
 
     /// <summary>
+    /// 查询登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:scan:loglogin:query。
+    /// </remarks>
+    public const string ActionLogLoginQuery = "btn:scan:loglogin:query";
+
+    /// <summary>
+    /// 重置登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:scan:loglogin:reset。
+    /// </remarks>
+    public const string ActionLogLoginReset = "btn:scan:loglogin:reset";
+
+    /// <summary>
+    /// 刷新登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:scan:loglogin:reload。
+    /// </remarks>
+    public const string ActionLogLoginReload = "btn:scan:loglogin:reload";
+
+    /// <summary>
+    /// 导出登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:scan:loglogin:export。
+    /// </remarks>
+    public const string ActionLogLoginExport = "btn:scan:loglogin:export";
+
+    /// <summary>
+    /// 删除登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:scan:loglogin:delete。
+    /// </remarks>
+    public const string ActionLogLoginDelete = "btn:scan:loglogin:delete";
+
+    /// <summary>
     /// 操作日志查询。
     /// </summary>
     public const string ActionLogOperQuery = "btn:scan:logoper:query";
@@ -920,44 +968,68 @@ public static class TaktPermCodes
     public const string ActionLogOperExport = "btn:scan:logoper:export";
 
     /// <summary>
-    /// 处理日志查询。
+    /// 删除操作日志。
     /// </summary>
-    public const string ActionLogProcessQuery = "btn:scan:logprocess:query";
+    /// <remarks>
+    /// 权限码：btn:scan:logoper:delete。
+    /// </remarks>
+    public const string ActionLogOperDelete = "btn:scan:logoper:delete";
 
     /// <summary>
-    /// 处理日志重置。
+    /// 验证日志查询。
     /// </summary>
-    public const string ActionLogProcessReset = "btn:scan:logprocess:reset";
+    public const string ActionLogVerifyQuery = "btn:scan:logverify:query";
 
     /// <summary>
-    /// 处理日志刷新。
+    /// 验证日志重置。
     /// </summary>
-    public const string ActionLogProcessReload = "btn:scan:logprocess:reload";
+    public const string ActionLogVerifyReset = "btn:scan:logverify:reset";
 
     /// <summary>
-    /// 处理日志导出。
+    /// 验证日志刷新。
     /// </summary>
-    public const string ActionLogProcessExport = "btn:scan:logprocess:export";
+    public const string ActionLogVerifyReload = "btn:scan:logverify:reload";
 
     /// <summary>
-    /// 运行日志查询。
+    /// 验证日志导出。
+    /// </summary>
+    public const string ActionLogVerifyExport = "btn:scan:logverify:export";
+
+    /// <summary>
+    /// 删除验证日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:scan:logverify:delete。
+    /// </remarks>
+    public const string ActionLogVerifyDelete = "btn:scan:logverify:delete";
+
+    /// <summary>
+    /// 执行日志查询。
     /// </summary>
     public const string ActionLogRunQuery = "btn:scan:logrun:query";
 
     /// <summary>
-    /// 运行日志重置。
+    /// 执行日志重置。
     /// </summary>
     public const string ActionLogRunReset = "btn:scan:logrun:reset";
 
     /// <summary>
-    /// 运行日志刷新。
+    /// 执行日志刷新。
     /// </summary>
     public const string ActionLogRunReload = "btn:scan:logrun:reload";
 
     /// <summary>
-    /// 运行日志导出。
+    /// 执行日志导出。
     /// </summary>
     public const string ActionLogRunExport = "btn:scan:logrun:export";
+
+    /// <summary>
+    /// 删除执行日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:scan:logrun:delete。
+    /// </remarks>
+    public const string ActionLogRunDelete = "btn:scan:logrun:delete";
 
     /// <summary>
     /// 本地化语言重置。
@@ -999,9 +1071,10 @@ public static class TaktPermCodes
         "Settings" => MenuSettings,
         "System" => MenuSystem,
         "Log" => MenuLog,
+        "LoginLog" => MenuLogLogin,
         "OperLog" => MenuLogOper,
-        "ProcessLog" => MenuLogProcess,
-        "RuntimeLog" => MenuLogRun,
+        "VerifyLog" => MenuLogVerify,
+        "RunLog" => MenuLogRun,
         "ScanIn" => MenuScanIn,
         "ScanOut" => MenuScanOut,
         "Master" => MenuMaster,

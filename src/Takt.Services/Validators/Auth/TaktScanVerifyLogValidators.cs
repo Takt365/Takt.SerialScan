@@ -1,10 +1,10 @@
 // ========================================
 // 项目名称：节拍·Takt.SerialScan
 // 命名空间：Takt.Services.Validators.Auth
-// 文件名称：TaktScanProcessLogValidators.cs
+// 文件名称：TaktScanVerifyLogValidators.cs
 // 创建时间：2026-12-23
 // 创建人：Takt365(Cursor AI)
-// 功能描述：TaktScanProcessLog 新增、更新、导入 FluentValidation 验证器。
+// 功能描述：TaktScanVerifyLog 新增、更新、导入 FluentValidation 验证器。
 //
 // 版权信息：Copyright (c) 2026 Takt All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
@@ -17,14 +17,14 @@ using Takt.Models.Security;
 namespace Takt.Services.Validators.Auth;
 
 /// <summary>
-/// 新增TaktScanProcessLog验证器。
+/// 新增TaktScanVerifyLog验证器。
 /// </summary>
-public sealed class TaktScanProcessLogCreateValidator : AbstractValidator<TaktScanProcessLogCreateDto>
+public sealed class TaktScanVerifyLogCreateValidator : AbstractValidator<TaktScanVerifyLogCreateDto>
 {
     /// <summary>
     /// 初始化新增校验规则。
     /// </summary>
-    public TaktScanProcessLogCreateValidator()
+    public TaktScanVerifyLogCreateValidator()
     {
         RuleFor(x => x.ExtField)
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");
@@ -77,14 +77,14 @@ public sealed class TaktScanProcessLogCreateValidator : AbstractValidator<TaktSc
 }
 
 /// <summary>
-/// 更新TaktScanProcessLog验证器。
+/// 更新TaktScanVerifyLog验证器。
 /// </summary>
-public sealed class TaktScanProcessLogUpdateValidator : AbstractValidator<TaktScanProcessLogUpdateDto>
+public sealed class TaktScanVerifyLogUpdateValidator : AbstractValidator<TaktScanVerifyLogUpdateDto>
 {
     /// <summary>
     /// 初始化更新校验规则。
     /// </summary>
-    public TaktScanProcessLogUpdateValidator()
+    public TaktScanVerifyLogUpdateValidator()
     {
         RuleFor(x => x.ExtField)
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");
@@ -139,14 +139,14 @@ public sealed class TaktScanProcessLogUpdateValidator : AbstractValidator<TaktSc
 }
 
 /// <summary>
-/// 导入TaktScanProcessLog验证器。
+/// 导入TaktScanVerifyLog验证器。
 /// </summary>
-public sealed class TaktScanProcessLogImportValidator : AbstractValidator<TaktScanProcessLogImportDto>
+public sealed class TaktScanVerifyLogImportValidator : AbstractValidator<TaktScanVerifyLogImportDto>
 {
     /// <summary>
     /// 初始化导入校验规则。
     /// </summary>
-    public TaktScanProcessLogImportValidator()
+    public TaktScanVerifyLogImportValidator()
     {
         RuleFor(x => x.ExtField)
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");

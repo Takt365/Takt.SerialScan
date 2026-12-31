@@ -84,16 +84,17 @@ public partial class TaktSerialProcessViewModel : ObservableObject
         if (!_rbac.TryDemand(TaktPermCodes.ActionProcessIn, out var denyIn))
         {
             InStatusText = denyIn;
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyIn);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyIn);
             return;
         }
 
         var day = InDay.Value.Date;
         var ok = await _dialogs.ConfirmAsync(
             "ui.text.warehousing.title",
-            "ui.text.press.message" + TaktDateHelper.FormatDate(day) + "ui.text.rn2.confirm",
+            Takt.Scan.Localization.TaktLocalizer.Fill("ui.text.dialogrebuildinbound.confirm", ("day", TaktDateHelper.FormatDate(day))),
             "ui.text.startprocessing.label",
-            "ui.text.cancel.label");
+            "ui.text.cancel.label",
+            "ui.text.msgdayresultsoverwritten.message");
         if (!ok)
             return;
 
@@ -106,13 +107,13 @@ public partial class TaktSerialProcessViewModel : ObservableObject
             if (result.Success)
                 await _dialogs.ShowInfoAsync("ui.text.warehousing.title", result.Message);
             else
-                await _dialogs.ShowErrorAsync("ui.text.warehousing.title", result.Message);
+                await _dialogs.ShowErrorAsync("ui.text.inboundprocessingfailed.error", result.Message);
         }
         catch (Exception ex)
         {
             InStatusText = "ui.text.storageprocessingexception.message" + ex.Message;
             _appStatus.Set("ui.text.exceptioninwarehousingprocessing.message", InStatusText);
-            await _dialogs.ShowErrorAsync("ui.text.warehousing.title", ex.Message);
+            await _dialogs.ShowErrorAsync("ui.text.inboundprocessingfailed.error", ex.Message);
         }
         finally
         {
@@ -128,16 +129,17 @@ public partial class TaktSerialProcessViewModel : ObservableObject
         if (!_rbac.TryDemand(TaktPermCodes.ActionProcessOut, out var denyOut))
         {
             OutStatusText = denyOut;
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyOut);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyOut);
             return;
         }
 
         var day = OutDay.Value.Date;
         var ok = await _dialogs.ConfirmAsync(
             "ui.text.outboundprocessing.title",
-            "ui.text.press.message" + TaktDateHelper.FormatDate(day) + "ui.text.rn.confirm",
+            Takt.Scan.Localization.TaktLocalizer.Fill("ui.text.dialogrebuildoutbound.confirm", ("day", TaktDateHelper.FormatDate(day))),
             "ui.text.startprocessing.label",
-            "ui.text.cancel.label");
+            "ui.text.cancel.label",
+            "ui.text.msgdayresultsoverwritten.message");
         if (!ok)
             return;
 
@@ -150,13 +152,13 @@ public partial class TaktSerialProcessViewModel : ObservableObject
             if (result.Success)
                 await _dialogs.ShowInfoAsync("ui.text.outboundprocessing.title", result.Message);
             else
-                await _dialogs.ShowErrorAsync("ui.text.outboundprocessing.title", result.Message);
+                await _dialogs.ShowErrorAsync("ui.text.outboundprocessingfailed.error", result.Message);
         }
         catch (Exception ex)
         {
             OutStatusText = "ui.text.outboundprocessingexception2.message" + ex.Message;
             _appStatus.Set("ui.text.outboundprocessingexception.message", OutStatusText);
-            await _dialogs.ShowErrorAsync("ui.text.outboundprocessing.title", ex.Message);
+            await _dialogs.ShowErrorAsync("ui.text.outboundprocessingfailed.error", ex.Message);
         }
         finally
         {

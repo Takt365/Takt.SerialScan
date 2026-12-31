@@ -59,8 +59,7 @@ public static class TaktDialogMessage
         string title,
         string server,
         string database,
-        string modeName,
-        string? extra = null)
+        string modeName)
     {
         var lines = new List<string?>
         {
@@ -68,9 +67,6 @@ public static class TaktDialogMessage
             TaktLocalizer.Fill("ui.text.databasedatabase.message", ("database", database)),
             TaktLocalizer.Fill("ui.text.workingmodemodename.message", ("modeName", modeName))
         };
-        if (!TaktStringHelper.IsNullOrWhiteSpace(extra))
-            lines.Add(extra.Trim());
-
         return JoinSections(title.Trim(), Section("ui.text.connectioninformation.message", lines.ToArray()));
     }
 }
